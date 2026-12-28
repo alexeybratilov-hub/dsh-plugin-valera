@@ -1,0 +1,203 @@
+{
+  "name": "dsh-plugin-valera",
+  "version": "2.9.0",
+  "description": "Валера — русский голосовой питомец и постоянный агент-администратор DeepSeek Harness: голос, память, сигналы сессий, Rust-аудитор и управление Windows.",
+  "icon": "assets/logo.png",
+  "keywords": [
+    "dsh",
+    "dsh-plugin",
+    "deepseek-harness",
+    "desktop-pet",
+    "pet",
+    "floating-widget",
+    "web-ui",
+    "cordis",
+    "react",
+    "valera",
+    "валера",
+    "russian"
+  ],
+  "homepage": "https://github.com/alexeybratilov-hub/dsh-plugin-valera#readme",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/alexeybratilov-hub/dsh-plugin-valera.git"
+  },
+  "bugs": {
+    "url": "https://github.com/alexeybratilov-hub/dsh-plugin-valera/issues"
+  },
+  "_comment": [
+    "=============== dsh-pet Описание манифеста пакета ===============",
+    "type: module —— Этот пакет ESM",
+    "main: lib/index.js —— Половина входа хоста (Cordis плагин: name/inject/apply)",
+    "icon —— значок плагина (DSH Отобразится страница управления плагином.): относительный Путь к изображению package.json Валера 119, Только признавать svg/png/jpg/jpeg/webp, ≤256 KiB, realpath должно оставаться в каталоге пакета.; Читатель dsh-app-boot Валера iconOf, будет встроено в base64 data URL чучело meta.icon",
+    "exports['./client'] —— Вход в браузер наполовину, DSH Система модулей предоставлена /plugins/dsh-pet/client.js",
+    "dsh.bundle.patch —— заявляет, что этот пакет bundle, patch Файл 2 cordis.patch.yml (Автоматически входить в стек после установки)",
+    "dsh.client —— Объявить зависимости и платформы внедрения на половине браузера (web)",
+    "dsh.compatibility.dshReleases —— Официальному DSH Полная версия подробного заявления compatible/incompatible/unknown; Просто писать о широком диапазоне не считается доказательством, Для последних трёх версий торгового центра требуется хотя бы один compatible. Список содержит только три последние версии., Удалите самую старую версию после добавления новой.: DSH Просто нажмите сами engines.dsh и peerDependencies Определите, можно ли его установить, В этот список не входят установочные ворота, Бесконечное штабелирование станет лишь бременем для обслуживания.",
+    "files —— npm publish Отправлять только эти каталоги/Файл (assets/webm Ресурсы воспроизведения (VP9-alpha, Браузер Chrome/Edge/Firefox Доступен в режиме рабочего стола); Safari/HEVC Совместимость с поддержкой конвейера склада., fork Индивидуально, Не выпущено вместе с пакетом только; assets/preview Валера GIF Валера 120 README Показать, Не включено 2)",
+    "scripts.encode:webm —— Конвейер транскодирования (step03 Мастер → assets/webm 640×360 VP9-alpha)",
+    "scripts.build —— Создайте законченный продукт + files Конвергенция (node scripts/prepare.js). Запустите вручную после клонирования; npm publish / npm pack автор prepack Автоматический вызов",
+    "scripts.prepack —— Отпустите переднюю цепь.: build (Сборка)→ typecheck/lint/format → prepack-check (Проверка состояния материала)→ check:openapi. Сборка висит только здесь: npm 11 будет prepare Неодобренный сценарий установки, И scripts/prepare.js Не выпущено вместе с пакетом только (files Только белый список ensure-electron.mjs), Как только пользователь одобрит согласно подсказке, ENOENT не удалось",
+    "bin.dsh-pet-standalone —— Автономный режим CLI (Создать продукт lib/standalone.js): Не открывать DSH Бегите прямо к столу, чтобы погладить, Запустите хост-половину плагина в псевдо Вторая запись ctx вкл.; tsdown отвечает за построение, См. исходный код src/standalone/",
+    "peerDependencies —— время выполнения хостом (DSH)Предоставленные модули, Этот пакет их не упаковывает; Версия и текущая версия DSH release Точное выравнивание (@deepseek-ai/cordis Использовать ~, Отдых dsh Включает полную версию), devDependencies Также укажите одну копию, Обеспечивает проверку типа и локальную установку.; ",
+    "engines —— Node.js Нижний предел совместимости (Зависит от запуска @electron/get@5.1.0 Валера engines Решение)",
+    "================================================"
+  ],
+  "type": "module",
+  "main": "lib/index.js",
+  "bin": {
+    "valera-pet-standalone": "lib/standalone.js"
+  },
+  "exports": {
+    ".": {
+      "types": "./lib/types/index.d.ts",
+      "default": "./lib/index.js"
+    },
+    "./client": {
+      "types": "./lib/types/client/index.d.ts",
+      "default": "./lib/client.js"
+    },
+    "./src/*": "./src/*",
+    "./cordis.patch.yml": "./cordis.patch.yml",
+    "./package.json": "./package.json"
+  },
+  "files": [
+    "lib",
+    "src",
+    "assets/webm",
+    "runtime/electron-helper",
+    "runtime/skin-tools",
+    "assets/fonts",
+    "assets/pic",
+    "assets/memes",
+    "assets/sound",
+    "assets/config.jsonc",
+    "assets/logo.png",
+    "assets/main-character.png",
+    "scripts/ensure-electron.mjs",
+    "cordis.patch.yml",
+    "assets/capybara",
+    "assets/aphorisms.json",
+    "bin/valera-admin.exe",
+    "rust/valera-admin/Cargo.toml",
+    "rust/valera-admin/src/main.rs",
+    "INSTALL.md",
+    "CHANGELOG.md",
+    "NOTICE.md",
+    "LICENSE",
+    "engine/voice/setup-voice.ps1",
+    "engine/voice/requirements.txt",
+    "engine/voice/requirements.lock.txt",
+    "engine/voice/latest_silero_models.yml",
+    "engine/voice/valera_voice.py",
+    "engine/voice/wake_gate.py",
+    "engine/voice/check_gigaam.py",
+    "engine/voice/check_silero.py",
+    "engine/voice/check_wake.py",
+    "engine/voice/test_voice_script.py",
+    "engine/voice/test_wake_gate.py",
+    "rust/valera-admin/Cargo.lock"
+  ],
+  "scripts": {
+    "bundle": "tsdown",
+    "build:desktop-core": "node scripts/build-desktop-core.mjs",
+    "watch": "tsdown --watch",
+    "ensure:electron": "node scripts/ensure-electron.mjs",
+    "start:desktop": "node scripts/start-desktop.mjs",
+    "standalone": "node lib/standalone.js",
+    "start:app": "node scripts/start-app.mjs",
+    "dist": "node scripts/dist.mjs",
+    "release": "node scripts/publish.mjs",
+    "dev:mock": "node scripts/dev/mock-server.mjs",
+    "dev:subpath": "node scripts/dev/subpath-proxy.mjs",
+    "build": "node scripts/prepare.js",
+    "prepack": "npm run build && npm run typecheck && npm run lint && npm run check:cycles && npm run check:runtime && npm run format:check && node scripts/prepack-check.js && npm run check:openapi",
+    "check:openapi": "node scripts/check-openapi.mjs",
+    "test": "node --experimental-strip-types --import ./scripts/test-register.mjs --test \"src/**/*.test.ts\"",
+    "test:valera": "node --test tests/wake-client.mjs tests/auto-avoid.mjs tests/valera-tasks.mjs tests/valera-session-numbers.mjs tests/aphorisms.mjs tests/reactions.mjs tests/bubbles.mjs tests/tool-detail.mjs tests/valera-silero-voice.mjs tests/valera-assets.mjs tests/avatar-visuals.mjs tests/skin-packs.mjs tests/pack-delete-reactions.mjs tests/gif-library.mjs tests/confirmations.mjs tests/valera-admin.mjs tests/valera-admin-adapter.mjs tests/valera-admin-consult.mjs tests/valera-ui-controls.mjs tests/valera-radial-geometry.mjs",
+    "typecheck": "tsc --noEmit && tsc -p tsconfig.test.json",
+    "types": "node scripts/gen-types.mjs",
+    "lint": "eslint .",
+    "check:cycles": "node scripts/check-import-cycles.mjs",
+    "format": "prettier --write .",
+    "format:check": "prettier --check .",
+    "test:ui": "node --test scripts/tests/*.test.mjs",
+    "test:scripts": "node --test scripts/tests/autostart.test.mjs scripts/tests/flight-broadcast.test.mjs scripts/tests/linux-activate.test.mjs scripts/tests/packaged-dpi-probe-entry.test.mjs scripts/tests/range.test.mjs scripts/tests/user-data.test.mjs scripts/tests/x11-pointer.test.mjs scripts/tests/x11-taskbar.test.mjs",
+    "check:runtime": "eslint --config eslint.runtime.config.js runtime"
+  },
+  "license": "MIT",
+  "engines": {
+    "node": ">=22.12.0",
+    "dsh": "^0.4.0-rc.1"
+  },
+  "dependencies": {
+    "@anthropic-ai/sdk": "0.135.0",
+    "@electron-internal/extract-zip": "^1.0.5",
+    "@electron/get": "^5.1.0",
+    "openai": "7.39.0",
+    "playwright": "1.63.0",
+    "zod": "4.6.7",
+    "sherpa-onnx-node": "^2.0.4"
+  },
+  "dsh": {
+    "bundle": {
+      "patch": "./cordis.patch.yml"
+    },
+    "compatibility": {
+      "dshReleases": {
+        "0.4.0-rc.1": "compatible"
+      }
+    },
+    "client": {
+      "inject": [
+        "@deepseek-ai/dsh-client-connection"
+      ],
+      "platform": "web"
+    }
+  },
+  "peerDependencies": {
+    "@deepseek-ai/cordis": "^4.1.0",
+    "@deepseek-ai/dsh-agent-default-model": ">=0.2.0-rc.1",
+    "@deepseek-ai/dsh-client-connection": ">=0.2.0-rc.1",
+    "@deepseek-ai/dsh-client-ui-primitives": ">=0.2.0-rc.1",
+    "@deepseek-ai/dsh-commands": ">=0.2.0-rc.1",
+    "@deepseek-ai/dsh-credentials": ">=0.2.0-rc.1",
+    "@deepseek-ai/dsh-home-paths": ">=0.2.0-rc.1",
+    "@deepseek-ai/dsh-host-webserver": ">=0.2.0-rc.1",
+    "@deepseek-ai/dsh-llm": ">=0.2.0-rc.1",
+    "react": "^18.2.0 || ^19.0.0",
+    "react-dom": "^18.2.0 || ^19.0.0"
+  },
+  "devDependencies": {
+    "@deepseek-ai/cordis": "4.1.0",
+    "@deepseek-ai/dsh-agent-default-model": "0.2.2-rc.5",
+    "@deepseek-ai/dsh-client-connection": "0.2.2-rc.5",
+    "@deepseek-ai/dsh-client-ui-primitives": "0.2.2-rc.5",
+    "@deepseek-ai/dsh-commands": "0.2.2-rc.5",
+    "@deepseek-ai/dsh-credentials": "0.2.2-rc.5",
+    "@deepseek-ai/dsh-home-paths": "0.2.2-rc.5",
+    "@deepseek-ai/dsh-host-webserver": "0.2.2-rc.5",
+    "@deepseek-ai/dsh-llm": "0.2.2-rc.5",
+    "@eslint/js": "^10.0.1",
+    "@types/node": "^26.2.0",
+    "@types/react": "^18.2.0",
+    "@types/react-dom": "^18.2.0",
+    "electron-builder": "^26.15.3",
+    "eslint": "^10.9.0",
+    "eslint-plugin-jsdoc": "^65.4.2",
+    "eslint-plugin-react-hooks": "^7.1.1",
+    "js-yaml": "^5.4.2",
+    "prettier": "^3.9.6",
+    "react": "^18.2.0",
+    "react-dom": "^18.2.0",
+    "rolldown": "1.0.0-beta.7",
+    "tsdown": "^0.8.0",
+    "typescript": "^5.5.0",
+    "typescript-eslint": "^8.67.0"
+  },
+  "valera": {
+    "base": "dsh-pet@0.4.14",
+    "upstream": "https://github.com/PC2005-cloud/dsh-pet",
+    "description": "Локальный форк с русской локализацией, памятью Валеры и отдельной идентичностью."
+  }
+}

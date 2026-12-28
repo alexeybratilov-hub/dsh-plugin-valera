@@ -1,0 +1,467 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="utf-8" />
+    <meta
+      http-equiv="Content-Security-Policy"
+      content="default-src 'self' http: https: data: blob:; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' http: https: data:; media-src 'self' http: https: blob:; font-src 'self' http: https: data:"
+    />
+    <title>dsh-pet Домашнее животное (Режим рабочего стола)</title>
+    <style>
+      * {
+        box-sizing: border-box;
+      }
+      html,
+      body {
+        margin: 0;
+        padding: 0;
+        width: 100%;
+        height: 100%;
+        background: transparent;
+        overflow: hidden;
+        font-family: 'Microsoft YaHei UI', 'Segoe UI', sans-serif;
+        user-select: none;
+      }
+      /* Канва питомца должна совпадать с областью содержимого окна: Главный технологический пресс winOffset Расчет зоны попадания, Предположение #root Источник — это источник содержимого окна. Встроенные узлы в. 
+         body Валера (Если alpha фильтр 0×0 SVG)создаст строковый блок и поместит его на следующую строку. (О нас 20px), 
+         Экран и область попадания будут смещены одновременно, Итак, вот абсолютное позиционирование, Оторваться body поток.  */
+      #root {
+        position: absolute;
+        inset: 0;
+      }
+      /* Питомец sprite: Абсолютно позиционировано внутри холста, автор renderer Пресс-уголок/Расчет положения поля или перетаскивания left/top */
+      .pet-sprite {
+        position: absolute;
+        left: 0;
+        top: 0;
+        pointer-events: none;
+      }
+      .pet-stage {
+        position: relative;
+        width: var(--pet-size, 462px);
+        height: calc(var(--pet-size, 462px) * 9 / 16);
+        pointer-events: none;
+      }
+      video.pet-video {
+        position: absolute;
+        inset: 0;
+        width: 100%;
+        height: 100%;
+        object-fit: contain;
+        pointer-events: none;
+        opacity: 0;
+        transition: opacity 0.18s ease;
+      }
+      /* 1/255 Исправление: WebM Валера«Прозрачный»Измерение фона alpha Хэнвэй 1/255 (109 материалы проверяются один за другим), Chromium Нажмите
+         0.4% Композиция непрозрачности, На светлой базе слой светло-серого прямоугольника.; Вычтите одну передачу и точно вернитесь к нулю.. Переключатель является общей константой
+         PET_ALPHA_FIX_ENABLED——Статическая таблица стилей не может быть прочитана, автор renderer.js зависнуть class.  */
+      html.pet-alpha-fix video.pet-video {
+        filter: url(#dsh-pet-alpha-fix);
+      }
+      video.pet-video.is-front {
+        opacity: 1;
+      }
+      img.pet-visual {
+        position: absolute;
+        inset: 0;
+        width: 100%;
+        height: 100%;
+        object-fit: contain;
+        pointer-events: none;
+        z-index: 0;
+      }
+      .pet-hit {
+        position: absolute;
+        pointer-events: auto;
+        cursor: grab;
+        z-index: 1;
+      }
+      .pet-hit.dragging {
+        cursor: grabbing;
+      }
+      /* Пузырь баланса: с помощью браузера overlay То же видение (Белые круглые пузыри + пик/Долина/Цвет ошибок). 
+         Размер разделен на два типа опорных точек.: ящик (ширина/Заполнение/Закругленные углы/хвост/тень/Межстрочный интервал)Привязка к размеру шрифта --f вкл.——При увеличении размера шрифта поле одновременно увеличивается., 
+         Текст не будет выпирать из белого фона; Местоположение (bottom смещение)остается закрепленным на ширине питомца var(--pet-size), Пузырь всегда находится близко к голове питомца.. 
+         Необходимо указать ширину width:max-content: Пузыри Поле абсолютного позиционирования left:50% Валера, Доступная ширина составляет только половину содержащего блока, 
+         shrink-to-fit первым застрянет у этой стены (max-width Независимо от того, насколько высока настройка, она не вступит в силу.); напиши max-content , а затем расширяется в зависимости от содержимого, 
+         Опять max-width Крупным планом, Верхний предел не превышает ширины питомца. (Окно рабочего стола лишь немного больше, чем домашнее животное, Если вы превысите лимит, вы будете уволены.). 
+         Шрифт Классический renderer Введите верхнюю часть тела жевательной резинки. @font-face */
+      .pet-bubble {
+        position: absolute;
+        left: 50%;
+        transform: translateX(-50%);
+        bottom: calc(100% - var(--pet-size, 462px) * 0.108);
+        width: max-content;
+        /* Распятый content-box: Этот файл устанавливает глобальные border-box, Это сделало бы min/max-width Включить отступы, 
+           Доступная ширина контента была незаметно уменьшена на один кружок. (ведет себя как«Мы развернулись, хотя места еще были.»). с помощью браузера bubble.ts Тот же калибр */
+        box-sizing: content-box;
+        min-width: calc(var(--f) * 5.7143);
+        max-width: min(calc(var(--f) * 16), 100%);
+        padding: calc(var(--f) * 0.4835) calc(var(--f) * 0.6593);
+        border-radius: calc(var(--f) * 0.7692);
+        background: rgba(255, 255, 255, 0.92);
+        color: #2b2b2b;
+        /* Семейство шрифтов использует глобальные переменные конфигурации. (renderer.js введено в documentElement): Диалоговое окно/Всплывающее окно со счетом зависает. body Далее, 
+           Невозможно наследовать корневой контейнер питомца., Пузыри тоже взяты отсюда; Резервным параметром является стек шрифтов по умолчанию, когда переменная не вводится. */
+        font-family: var(
+          --dsh-pet-font-family,
+          'ShangshouSoftCandy',
+          'Yuanti SC',
+          'YouYuan',
+          'Ююань',
+          'Comic Sans MS',
+          'PingFang SC',
+          'Microsoft YaHei',
+          sans-serif
+        );
+        /* Размер шрифта: Возьмите текст --dsh-pet-font-bubble (sprite.js Рассчитайте дозу в зависимости от размера этого питомца); --f0 — размер шрифта свернутого состояния., 
+           --f — текущее эффективное значение (Расширенное состояние находится в .is-expanded Нажмите внутри --f0 Конверсия 60%), Остальные уровни в пузырьке начинаются с --f Производное */
+        --f0: var(--dsh-pet-font-bubble, calc(var(--pet-size, 462px) * 0.0455));
+        --f: var(--f0);
+        font-size: var(--f);
+        line-height: 1.6;
+        z-index: 3;
+        pointer-events: none;
+        box-shadow:
+          0 calc(var(--f) * 0.1978) calc(var(--f) * 0.7692) rgba(0, 0, 0, 0.14),
+          0 1px 3px rgba(0, 0, 0, 0.08);
+        opacity: 0;
+        transition: opacity 0.25s ease;
+        /* Разблокировано nowrap: Перенос строк происходит только тогда, когда содержимое действительно превышает верхний предел ширины.; break-word Разбивается только тогда, когда целое слово не помещается, 
+           не будет 85% / ¥12.34 Разделите этот тип числа на две строки */
+        white-space: normal;
+        overflow-wrap: break-word;
+      }
+      .pet-bubble::after {
+        content: '';
+        position: absolute;
+        left: 50%;
+        bottom: calc(var(--f) * -0.3736);
+        transform: translateX(-50%);
+        border: calc(var(--f) * 0.3736) solid transparent;
+        border-top-color: rgba(255, 255, 255, 0.92);
+        border-bottom: none;
+      }
+      .pet-bubble.is-on {
+        opacity: 1;
+      }
+      /* чтобы разоблачить: Барабан → сжимаются в маленькие пузыри → размыто, с помощью браузера overlay Тот же набор keyframes. 
+         transform Надо принести translateX(-50%): Пузырь находится в центре, Как только анимация будет перезаписана, она подпрыгнет на половину тела по горизонтали. */
+      .pet-bubble.is-popping {
+        pointer-events: none;
+        animation: popOut 0.42s cubic-bezier(0.2, 0.72, 0.3, 1) forwards;
+      }
+      @keyframes popOut {
+        0% {
+          transform: translateX(-50%) scale(1);
+          opacity: 1;
+          filter: blur(0);
+        }
+        16% {
+          transform: translateX(-50%) scale(1.07);
+          opacity: 1;
+          filter: blur(0);
+        }
+        34% {
+          transform: translateX(-50%) scale(1.16);
+          opacity: 0.92;
+          filter: blur(0.3px);
+        }
+        62% {
+          transform: translateX(-50%) scale(0.9);
+          opacity: 0.42;
+          filter: blur(2px);
+        }
+        100% {
+          transform: translateX(-50%) scale(0.55);
+          opacity: 0;
+          filter: blur(7px);
+        }
+      }
+      /* Вариант Суй Суй Нянь: с помощью браузера overlay последовательный —— Размер шрифта уменьшен до пузырька баланса. 0.75, Уменьшенная минимальная ширина (0.10 → 2.1978), 
+         Верхний предел такой же, как и в пузыре баланса.; ширина ширина/Наследование правила разрыва строки .pet-bubble, Высота естественным образом увеличивается с количеством строк. */
+      .pet-bubble.is-whisper {
+        font-size: calc(var(--f) * 0.7473);
+        min-width: calc(var(--f) * 2.1978);
+        max-width: min(calc(var(--f) * 10.989), 100%);
+        --f0: var(--dsh-pet-font-whisper, var(--dsh-pet-font-bubble));
+  }
+      .pet-bub-row {
+        display: flex;
+        justify-content: space-between;
+        gap: calc(var(--f) * 0.6593);
+        flex-wrap: wrap;
+      }
+      /* Ряд стойла состоит из нескольких фрагментов: Разрешать только разрывы строк между фрагментами, Не разбивать слова внутри фрагмента */
+      .pet-bub-row > span {
+        white-space: nowrap;
+      }
+      /* Строка срыва — это три абзаца, образующие предложение.: space-between Только обслуживать«тег + значение»Выровненные линии, 
+         При использовании в предложении первая строка после разрыва строки будет разделена на два абзаца., Оставьте пробел посередине.  */
+      .pet-bub-tier-line {
+        justify-content: flex-start;
+      }
+      /* Предложение о снаряжении шире, чем о домашнем животном., Если ширина питомца не вписывается, линию можно только разорвать.; Расширяйте этот вид пузырька только до доступного окна.
+         ширина (Половина ширины питомца слева и справа, Валера = 2 × Питомец), Остальные пузырьки по-прежнему закрыты в зависимости от ширины питомца..  */
+      .pet-bubble.is-tier {
+        max-width: min(calc(var(--f) * 16), calc(var(--pet-size, 462px) * 2 - var(--f) * 0.6593 * 2));
+      }
+      .pet-bub-sub {
+        font-size: calc(var(--f) * 0.7692);
+        color: rgba(43, 43, 43, 0.6);
+      }
+      .pet-bub-err {
+        color: #d94f3d;
+        font-size: calc(var(--f) * 0.7692);
+      }
+      /* ---- Пузырь окружающей среды (Погода): Соответствует значению правила одноименного пузырька на веб-странице один за другим. ---- */
+      .pet-bub-title {
+        font-size: calc(var(--f) * 0.7692);
+        color: rgba(43, 43, 43, 0.6);
+        margin-bottom: calc(var(--f) * 0.24);
+      }
+      .pet-bub-val {
+        font-size: calc(var(--f) * 0.7692);
+        font-weight: 650;
+        font-variant-numeric: tabular-nums;
+        color: #1f1f1f;
+      }
+      .pet-bub-row .pet-bub-val {
+        white-space: nowrap;
+      }
+      .pet-env-main {
+        display: flex;
+        align-items: center;
+        gap: calc(var(--f) * 0.4);
+      }
+      .pet-env-icon {
+        color: #5f7f9e;
+        display: block;
+      }
+      .pet-env-icon svg {
+        width: calc(var(--f) * 1.55);
+        height: calc(var(--f) * 1.55);
+        display: block;
+      }
+      .pet-env-temp {
+        font-size: calc(var(--f) * 1.75);
+        line-height: 1.1;
+        font-weight: 700;
+        letter-spacing: -0.02em;
+        font-variant-numeric: tabular-nums;
+        color: #1f1f1f;
+      }
+      .pet-env-summary {
+        font-size: calc(var(--f) * 0.95);
+        color: rgba(43, 43, 43, 0.68);
+        align-self: flex-end;
+        padding-bottom: calc(var(--f) * 0.22);
+      }
+      .pet-env-foot {
+        margin-top: calc(var(--f) * 0.3);
+        padding-top: calc(var(--f) * 0.18);
+        border-top: 1px solid rgba(43, 43, 43, 0.1);
+        font-size: calc(var(--f) * 0.6);
+        color: rgba(43, 43, 43, 0.45);
+      }
+      .pet-bub-tier {
+        font-weight: 700;
+      }
+      .pet-bub-tier-peak {
+        color: #e53935;
+      }
+      .pet-bub-tier-idle {
+        color: #2e9e4f;
+      }
+      /* ---- Развернутое состояние (Полная сумма после нажатия на пузырь баланса): Одна строка в окне, Длина индикатора выполнения = Процент использования ----
+         и сторона браузера src/client/bubble.ts соответствует правилам по одному (Сохраните по одной копии каждого конечного стиля., Значения должны быть синхронизированы) */
+      /* Можно нажать: Пузырь по умолчанию pointer-events:none (Не блокирует базовые приложения), Только этот расширяемый пузырь баланса можно поразить.. 
+         Гуанъю DOM Но этого недостаточно——Проникновение на уровне окна определяется выражением main Валера setIgnoreMouseEvents трубка, Пузырьковый прямоугольник должен быть
+         syncInputRegions Отчет главному процессу, См. sprite.js */
+      .pet-bubble.is-clickable {
+        pointer-events: auto;
+        cursor: pointer;
+      }
+      /* Верхний предел ширины свернутого состояния 10.989em Не более четырех столбцов, Расширенное состояние передается отдельно от более широкого: 21em (60% Уменьшить размер шрифта ≈265px). 
+         Все уменьшено до закрытого размера шрифта. 60%: --f — точка привязки всех размеров внутри блока. (Размер шрифта/Заполнение/Закругленные углы/Высота индикатора выполнения соответственно уменьшается.) */
+      .pet-bubble.is-expanded {
+        --f: calc(var(--f0) * 0.6);
+        width: min(calc(var(--f) * 21), 100%);
+        max-width: 100%;
+      }
+      /* исчезновение: Перед изменением содержимого сделайте прозрачным (.25s, Мультиплексирование opacity Эта кривая перехода), После изменения удалите этот класс, а затем исчезните. */
+      .pet-bubble.is-on.is-fading {
+        opacity: 0;
+      }
+      .pet-bub-quota {
+        display: flex;
+        align-items: center;
+        gap: calc(var(--f) * 0.4);
+        margin: calc(var(--f) * 0.13) 0;
+      }
+      .pet-bub-quota-label {
+        flex: none;
+        min-width: calc(var(--f) * 1.9);
+        font-size: calc(var(--f) * 0.7692);
+        color: rgba(43, 43, 43, 0.6);
+      }
+      .pet-bub-quota-bar {
+        flex: 1 1 auto;
+        height: calc(var(--f) * 0.5);
+        border-radius: calc(var(--f) * 0.25);
+        background: rgba(43, 43, 43, 0.12);
+        overflow: hidden;
+      }
+      .pet-bub-quota-fill {
+        display: block;
+        height: 100%;
+        border-radius: inherit;
+        background: #2e9e4f;
+      }
+      .pet-bub-quota-fill.pet-bub-quota-warn {
+        background: #e8952f;
+      }
+      .pet-bub-quota-fill.pet-bub-quota-crit {
+        background: #e53935;
+      }
+      .pet-bub-quota-used {
+        flex: none;
+        min-width: calc(var(--f) * 2.2);
+        text-align: right;
+        font-variant-numeric: tabular-nums;
+        font-weight: 650;
+        color: #1f1f1f;
+      }
+      .pet-bub-quota-reset {
+        flex: none;
+        min-width: calc(var(--f) * 2.6);
+        text-align: right;
+        font-size: calc(var(--f) * 0.7692);
+        color: rgba(43, 43, 43, 0.6);
+      }
+      /* Страница использования (Страница 3): Три строки и два столбца занимают ширину расширенного состояния., Общая сумма — единственное громкое слово. 
+         Соответствие цветов дано только/Подчеркните в двух местах, Остальное использует вторичный серый цвет——Более двух цветов на одной странице затмят само значение.. 
+         и сторона браузера src/client/bubble.ts соответствует правилам по одному, Значения должны быть синхронизированы */
+      .pet-bub-usage {
+        display: flex;
+        flex-direction: column;
+        gap: calc(var(--f) * 0.22);
+        margin: calc(var(--f) * 0.1) 0;
+      }
+      .pet-bub-usage-line {
+        display: flex;
+        align-items: baseline;
+        justify-content: space-between;
+        gap: calc(var(--f) * 0.8);
+        line-height: 1.45;
+      }
+      .pet-bub-usage-title {
+        font-size: calc(var(--f) * 0.7692);
+        color: rgba(43, 43, 43, 0.62);
+      }
+      .pet-bub-usage-total {
+        font-size: calc(var(--f) * 1.45);
+        line-height: 1.2;
+        font-weight: 700;
+        font-variant-numeric: tabular-nums;
+        letter-spacing: -0.02em;
+        color: #1f1f1f;
+      }
+      .pet-bub-usage-in {
+        font-size: calc(var(--f) * 0.7692);
+        font-variant-numeric: tabular-nums;
+        color: #3f6ea8;
+      }
+      .pet-bub-usage-out {
+        font-size: calc(var(--f) * 0.7692);
+        font-variant-numeric: tabular-nums;
+        color: #b4703c;
+      }
+      .pet-bub-usage-period {
+        font-size: calc(var(--f) * 0.7692);
+        color: rgba(43, 43, 43, 0.62);
+      }
+      .pet-bub-usage-spend {
+        font-size: calc(var(--f) * 0.7692);
+        font-weight: 650;
+        font-variant-numeric: tabular-nums;
+        color: #1f1f1f;
+      }
+      /* Полоса соотношения входа и выхода: Ширина двух абзацев зависит от фактического соотношения, Цвета соответствуют цифрам ниже; Когда доля очень мала, остается только тонкая линия., Не увеличивать масштаб */
+      .pet-bub-usage-bar {
+        display: flex;
+        height: calc(var(--f) * 0.3);
+        border-radius: calc(var(--f) * 0.15);
+        overflow: hidden;
+        background: rgba(43, 43, 43, 0.1);
+        margin: calc(var(--f) * 0.05) 0;
+      }
+      .pet-bub-usage-bar-in {
+        display: block;
+        height: 100%;
+        background: #3f6ea8;
+      }
+      .pet-bub-usage-bar-out {
+        display: block;
+        height: 100%;
+        background: #b4703c;
+      }
+      /* Сообщение об ошибке конфигурации (Громко сообщите об ошибке, Не молчи): Конфигурация отсутствует/Отображается, когда это незаконно, Каждые 5s Автоматическая повторная попытка */
+      .pet-error {
+        position: fixed;
+        left: 50%;
+        top: 24px;
+        transform: translateX(-50%);
+        max-width: 80vw;
+        background: rgba(217, 79, 61, 0.95);
+        color: #fff;
+        border-radius: 12px;
+        padding: 10px 16px;
+        font-size: 13px;
+        line-height: 1.5;
+        display: none;
+        z-index: 999;
+        pointer-events: none;
+        word-break: break-all;
+      }
+      .pet-error.visible {
+        display: block;
+      }
+      @media (prefers-reduced-motion: reduce) {
+        video.pet-video {
+          transition: none;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <!-- alpha Корректирующий фильтр: См. video.pet-video Валера filter Комментарии -->
+    <svg width="0" height="0" aria-hidden="true">
+      <defs>
+        <filter id="dsh-pet-alpha-fix">
+          <feComponentTransfer>
+            <feFuncA type="linear" slope="1" intercept="-0.0039215686" />
+          </feComponentTransfer>
+        </filter>
+      </defs>
+    </svg>
+    <div id="root"></div>
+    <div id="pet-error" class="pet-error"></div>
+    <!-- Делимся чистой логикой (src/shared Валера iife Создать продукт, window.PetShared)——Классика script, избегать file:// ESM Валера CORS Ограничения. 
+         Один и тот же режим на рабочем столе: shared-core (Чистая логика)→ constants (Инфраструктура)→ sprite (Онтология и геометрия домашних животных)→ sprite-* (Расширение прототипа, 
+         должно быть оценено sprite.js После)→ events (Связывание событий)→ renderer (Запустить портал) -->
+    <script src="./shared-core.js"></script>
+    <script src="./constants.js"></script>
+    <script src="./sprite.js"></script>
+    <script src="./sprite/window-fit.js"></script>
+    <script src="./sprite/init.js"></script>
+    <script src="./sprite/tilt.js"></script>
+    <script src="./sprite/playback.js"></script>
+    <script src="./sprite/motion.js"></script>
+    <script src="./sprite/input.js"></script>
+    <script src="./sprite/bubble.js"></script>
+    <script src="./sprite/menu.js"></script>
+    <script src="./events.js"></script>
+    <script src="./renderer.js"></script>
+  </body>
+</html>

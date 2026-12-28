@@ -1,0 +1,5 @@
+# dsh-plugin-valera — собственный форк dsh-pet 0.4.14 (MIT).
+# Исходный проект: https://github.com/PC2005-cloud/dsh-pet
+- insert:
+    - id: dsh-plugin-valera
+      name: 'dsh-plugin-valera'

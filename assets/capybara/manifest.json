@@ -1,0 +1,2204 @@
+{
+  "version": 1,
+  "title": "Валера: капибара-стикеры, 24 визуала-аватара (все стикеры JonnyCapybara) и 50 общих GIF-реакций (Tenor, SFW)",
+  "generatedAt": "2026-12-21T14:42:19.231Z",
+  "source": "Tenor v2 search: top-ranked SFW results per reaction context (16 bindings), downloaded 2026-12-21; capybara stickers/avatars by Cliff 108/tlgrm.eu and Tenor (see NOTICE.md)",
+  "gifIntervalMs": 180000,
+  "gifs": [
+    {
+      "id": "gif-top-01",
+      "file": "gifs/gif-top-01.gif",
+      "description": "a man wearing a hat and a tank top is smiling with the word hello below him",
+      "tags": [
+        "Forrest Gump",
+        "hello",
+        "wave",
+        "hi",
+        "waving",
+        "hey",
+        "hola",
+        "ola"
+      ],
+      "sourceUrl": "https://tenor.com/view/forrest-gump-hello-wave-hi-waving-gif-22571528",
+      "mediaUrl": "https://media1.tenor.com/m/Dhrbmr_t3tEAAAAC/forrest-gump-hello.gif",
+      "source": "Tenor",
+      "rank": 1,
+      "binding": "greeting",
+      "query": "hello wave",
+      "originalId": "1016366123616952017",
+      "durationMs": 1600,
+      "width": 320,
+      "height": 320
+    },
+    {
+      "id": "gif-top-02",
+      "file": "gifs/gif-top-02.gif",
+      "description": "a blue and white penguin with the word hello written below it",
+      "tags": [
+        "hello",
+        "hey",
+        "hi",
+        "hello there",
+        "greeting",
+        "greetings",
+        "wave",
+        "waving"
+      ],
+      "sourceUrl": "https://tenor.com/view/hello-hey-hi-hello-there-greeting-gif-10513444760754524288",
+      "mediaUrl": "https://media1.tenor.com/m/kedCTqp3EIAAAAAC/hello-hey.gif",
+      "source": "Tenor",
+      "rank": 2,
+      "binding": "greeting",
+      "query": "hello wave",
+      "originalId": "10513444760754524288",
+      "durationMs": 960,
+      "width": 300,
+      "height": 300
+    },
+    {
+      "id": "gif-top-03",
+      "file": "gifs/gif-top-03.gif",
+      "description": "a penguin wearing a black hat with the words thank you above it",
+      "tags": [
+        "thanks",
+        "thanks alot",
+        "thanks a lot",
+        "thanks so much",
+        "thank you",
+        "thx",
+        "tnx",
+        "thankyou"
+      ],
+      "sourceUrl": "https://tenor.com/view/thanks-thanks-alot-thanks-a-lot-thanks-so-much-thank-you-gif-12947183021450233615",
+      "mediaUrl": "https://media1.tenor.com/m/s62iXGOChw8AAAAC/thanks-thanks-alot.gif",
+      "source": "Tenor",
+      "rank": 3,
+      "binding": "thanks_love",
+      "query": "thank you",
+      "originalId": "12947183021450233615",
+      "durationMs": 1880,
+      "width": 300,
+      "height": 300
+    },
+    {
+      "id": "gif-top-04",
+      "file": "gifs/gif-top-04.gif",
+      "description": "a teddy bear is blowing a kiss with hearts coming out of his mouth .",
+      "tags": [
+        "kiss",
+        "blow kiss",
+        "blow a kiss",
+        "love",
+        "heart",
+        "love you",
+        "i love you",
+        "i love you very much"
+      ],
+      "sourceUrl": "https://tenor.com/view/kiss-blow-kiss-blow-a-kiss-love-heart-gif-13851486885883595659",
+      "mediaUrl": "https://media1.tenor.com/m/wDpd7zQSy4sAAAAC/kiss-blow-kiss.gif",
+      "source": "Tenor",
+      "rank": 4,
+      "binding": "thanks_love",
+      "query": "love you",
+      "originalId": "13851486885883595659",
+      "durationMs": 1080,
+      "width": 320,
+      "height": 259
+    },
+    {
+      "id": "gif-top-05",
+      "file": "gifs/gif-top-05.gif",
+      "description": "a brown and white cat is giving a thumbs up sign",
+      "tags": [
+        "Cat Thumbs Up",
+        "Thumbs Up",
+        "Cat Thumbs Up Meme"
+      ],
+      "sourceUrl": "https://tenor.com/view/cat-thumbs-up-thumbs-up-cat-thumbs-up-meme-gif-5676038700371371386",
+      "mediaUrl": "https://media1.tenor.com/m/TsVXIAMBZXoAAAAC/cat-thumbs-up-thumbs-up.gif",
+      "source": "Tenor",
+      "rank": 5,
+      "binding": "approval",
+      "query": "thumbs up",
+      "originalId": "5676038700371371386",
+      "durationMs": 4000,
+      "width": 256,
+      "height": 240
+    },
+    {
+      "id": "gif-top-06",
+      "file": "gifs/gif-top-06.gif",
+      "description": "a close up of a hamster looking at the camera while sitting in a cage .",
+      "tags": [
+        "hamster",
+        "hamster meme",
+        "hamster thumbs up",
+        "thumbs up"
+      ],
+      "sourceUrl": "https://tenor.com/view/hamster-hamster-meme-hamster-thumbs-up-thumbs-up-gif-12413771429299512214",
+      "mediaUrl": "https://media1.tenor.com/m/rEaTWA5KY5YAAAAC/hamster-hamster-meme.gif",
+      "source": "Tenor",
+      "rank": 6,
+      "binding": "approval",
+      "query": "thumbs up",
+      "originalId": "12413771429299512214",
+      "durationMs": 2660,
+      "width": 320,
+      "height": 311
+    },
+    {
+      "id": "gif-top-07",
+      "file": "gifs/gif-top-07.gif",
+      "description": "a man in a suit and tie is smiling .",
+      "tags": [
+        "mr bean",
+        "thumbs up"
+      ],
+      "sourceUrl": "https://tenor.com/view/mr-bean-thumbs-up-gif-13684011490947959172",
+      "mediaUrl": "https://media1.tenor.com/m/vedf8zRRCYQAAAAC/mr-bean-thumbs-up.gif",
+      "source": "Tenor",
+      "rank": 7,
+      "binding": "approval",
+      "query": "thumbs up",
+      "originalId": "13684011490947959172",
+      "durationMs": 2900,
+      "width": 224,
+      "height": 224
+    },
+    {
+      "id": "gif-top-08",
+      "file": "gifs/gif-top-08.gif",
+      "description": "a man with a black shirt is giving a thumbs up sign",
+      "tags": [
+        "okie dokie",
+        "thumbs up"
+      ],
+      "sourceUrl": "https://tenor.com/view/okie-dokie-thumbs-up-gif-17053388110734169994",
+      "mediaUrl": "https://media1.tenor.com/m/7KnOIk0uF4oAAAAC/okie-dokie-thumbs-up.gif",
+      "source": "Tenor",
+      "rank": 8,
+      "binding": "approval",
+      "query": "thumbs up",
+      "originalId": "17053388110734169994",
+      "durationMs": 1000,
+      "width": 220,
+      "height": 186
+    },
+    {
+      "id": "gif-top-09",
+      "file": "gifs/gif-top-09.gif",
+      "description": "a kitten is sitting on a bed and making a funny face and saying yes .",
+      "tags": [
+        "heck yeah"
+      ],
+      "sourceUrl": "https://tenor.com/view/heck-yeah-gif-10823074719625354701",
+      "mediaUrl": "https://media1.tenor.com/m/ljNJHUjHnc0AAAAC/heck-yeah.gif",
+      "source": "Tenor",
+      "rank": 9,
+      "binding": "approval",
+      "query": "yes",
+      "originalId": "10823074719625354701",
+      "durationMs": 250,
+      "width": 320,
+      "height": 320
+    },
+    {
+      "id": "gif-top-10",
+      "file": "gifs/gif-top-10.gif",
+      "description": "a cat is sitting on a couch with its mouth open .",
+      "tags": [
+        "shocked",
+        "surprised",
+        "gasp",
+        "what",
+        "cat shock",
+        "cat shocked",
+        "cat surprised",
+        "surprised cat"
+      ],
+      "sourceUrl": "https://tenor.com/view/shocked-surprised-gasp-what-cat-shock-gif-5991920615405934389",
+      "mediaUrl": "https://media1.tenor.com/m/UyeUDZucVzUAAAAC/shocked-surprised.gif",
+      "source": "Tenor",
+      "rank": 10,
+      "binding": "shock",
+      "query": "shocked",
+      "originalId": "5991920615405934389",
+      "durationMs": 4000,
+      "width": 181,
+      "height": 320
+    },
+    {
+      "id": "gif-top-11",
+      "file": "gifs/gif-top-11.gif",
+      "description": "a man wearing a watch is covering his mouth with his hand",
+      "tags": [
+        "miss jay",
+        "jay",
+        "tyra",
+        "antm",
+        "americas next top model",
+        "funny",
+        "shocked",
+        "wow"
+      ],
+      "sourceUrl": "https://tenor.com/view/miss-jay-jay-tyra-antm-americas-next-top-model-gif-4040226487718382132",
+      "mediaUrl": "https://media1.tenor.com/m/OBHElaSUCjQAAAAC/miss-jay-jay.gif",
+      "source": "Tenor",
+      "rank": 11,
+      "binding": "shock",
+      "query": "shocked",
+      "originalId": "4040226487718382132",
+      "durationMs": 1300,
+      "width": 320,
+      "height": 240
+    },
+    {
+      "id": "gif-top-12",
+      "file": "gifs/gif-top-12.gif",
+      "description": "a man in a suit and tie has his mouth open",
+      "tags": [
+        "reactions"
+      ],
+      "sourceUrl": "https://tenor.com/view/reactions-gif-12900002073893207744",
+      "mediaUrl": "https://media1.tenor.com/m/swYDigA0_sAAAAAC/reactions.gif",
+      "source": "Tenor",
+      "rank": 12,
+      "binding": "shock",
+      "query": "shocked",
+      "originalId": "12900002073893207744",
+      "durationMs": 2350,
+      "width": 314,
+      "height": 320
+    },
+    {
+      "id": "gif-top-13",
+      "file": "gifs/gif-top-13.gif",
+      "description": "a close up of a dog with a loading bar on its face",
+      "tags": [
+        "what the dog",
+        "dog loading",
+        "dog confuse",
+        "Corgi",
+        "wide corgi",
+        "wide dog",
+        "meme",
+        "corgi loading"
+      ],
+      "sourceUrl": "https://tenor.com/view/what-the-dog-dog-loading-dog-confuse-corgi-wide-corgi-gif-5677220482674247561",
+      "mediaUrl": "https://media1.tenor.com/m/TsmJ8yVex4kAAAAC/what-the-dog-dog-loading.gif",
+      "source": "Tenor",
+      "rank": 13,
+      "binding": "confusion",
+      "query": "confused",
+      "originalId": "5677220482674247561",
+      "durationMs": 3000,
+      "width": 282,
+      "height": 240
+    },
+    {
+      "id": "gif-top-14",
+      "file": "gifs/gif-top-14.gif",
+      "description": "a white cat with a black spot on its head is standing in front of a sign that says huh ? .",
+      "tags": [
+        "Huh Cat",
+        "Huh M4rtin",
+        "huh",
+        "Huh Meme",
+        "What Cat"
+      ],
+      "sourceUrl": "https://tenor.com/view/huh-cat-huh-m4rtin-huh-huh-meme-what-cat-gif-5834484041415217257",
+      "mediaUrl": "https://media1.tenor.com/m/UPhAUsA9UGkAAAAC/huh-cat-huh-m4rtin.gif",
+      "source": "Tenor",
+      "rank": 14,
+      "binding": "confusion",
+      "query": "huh",
+      "originalId": "5834484041415217257",
+      "durationMs": 4010,
+      "width": 181,
+      "height": 320
+    },
+    {
+      "id": "gif-top-15",
+      "file": "gifs/gif-top-15.gif",
+      "description": "a black cat with a loading circle on its head",
+      "tags": [
+        "yeyeskies",
+        "midnight the cat",
+        "confused",
+        "huh",
+        "stan twt"
+      ],
+      "sourceUrl": "https://tenor.com/view/yeyeskies-midnight-the-cat-confused-huh-stan-twt-gif-16659029578867895743",
+      "mediaUrl": "https://media1.tenor.com/m/5zDDI38lbb8AAAAC/yeyeskies-midnight-the-cat.gif",
+      "source": "Tenor",
+      "rank": 15,
+      "binding": "confusion",
+      "query": "huh",
+      "originalId": "16659029578867895743",
+      "durationMs": 4000,
+      "width": 320,
+      "height": 300
+    },
+    {
+      "id": "gif-top-16",
+      "file": "gifs/gif-top-16.gif",
+      "description": "a cartoon cat is covering its mouth with its hand and has a question mark above its head .",
+      "tags": [
+        "airallia",
+        "cat chan",
+        "catchan",
+        "line",
+        "huh",
+        "cat",
+        "confused",
+        "puzzled"
+      ],
+      "sourceUrl": "https://tenor.com/view/airallia-cat-chan-catchan-line-huh-gif-7183277208909315095",
+      "mediaUrl": "https://media1.tenor.com/m/Y7AgkBgy_BcAAAAC/airallia-cat-chan.gif",
+      "source": "Tenor",
+      "rank": 16,
+      "binding": "confusion",
+      "query": "confused",
+      "originalId": "7183277208909315095",
+      "durationMs": 910,
+      "width": 320,
+      "height": 320
+    },
+    {
+      "id": "gif-top-17",
+      "file": "gifs/gif-top-17.gif",
+      "description": "a close up of a man 's face with a tear running down his cheek",
+      "tags": [
+        "dean winchester",
+        "jensen ackles",
+        "crying"
+      ],
+      "sourceUrl": "https://tenor.com/view/dean-winchester-jensen-ackles-crying-gif-13598694562309744302",
+      "mediaUrl": "https://media1.tenor.com/m/vLhEp8uCJq4AAAAC/dean-winchester-jensen-ackles.gif",
+      "source": "Tenor",
+      "rank": 17,
+      "binding": "sadness",
+      "query": "sad",
+      "originalId": "13598694562309744302",
+      "durationMs": 2860,
+      "width": 245,
+      "height": 263
+    },
+    {
+      "id": "gif-top-18",
+      "file": "gifs/gif-top-18.gif",
+      "description": "a dog is crying while holding a cell phone .",
+      "tags": [
+        "dog meme",
+        "meme dog"
+      ],
+      "sourceUrl": "https://tenor.com/view/dog-meme-meme-dog-gif-8449124749132300414",
+      "mediaUrl": "https://media1.tenor.com/m/dUFSMab-AH4AAAAC/dog-meme-meme-dog.gif",
+      "source": "Tenor",
+      "rank": 18,
+      "binding": "sadness",
+      "query": "crying",
+      "originalId": "8449124749132300414",
+      "durationMs": 3920,
+      "width": 319,
+      "height": 320
+    },
+    {
+      "id": "gif-top-19",
+      "file": "gifs/gif-top-19.gif",
+      "description": "a red angry bird with a sad look on his face is holding his head .",
+      "tags": [
+        "oh no",
+        "angry bird meme"
+      ],
+      "sourceUrl": "https://tenor.com/view/oh-no-angry-bird-meme-gif-12754729871132625087",
+      "mediaUrl": "https://media1.tenor.com/m/sQHnPYbsiL8AAAAC/oh-no-angry-bird-meme.gif",
+      "source": "Tenor",
+      "rank": 19,
+      "binding": "sadness",
+      "query": "sad",
+      "originalId": "12754729871132625087",
+      "durationMs": 1630,
+      "width": 320,
+      "height": 260
+    },
+    {
+      "id": "gif-top-20",
+      "file": "gifs/gif-top-20.gif",
+      "description": "a close up of a man 's face with his eyes closed",
+      "tags": [
+        "facepalm",
+        "really",
+        "stressed",
+        "mad",
+        "angry"
+      ],
+      "sourceUrl": "https://tenor.com/view/facepalm-really-stressed-mad-angry-gif-16109475",
+      "mediaUrl": "https://media1.tenor.com/m/ZFc20z8DItkAAAAC/facepalm-really.gif",
+      "source": "Tenor",
+      "rank": 20,
+      "binding": "error_stress",
+      "query": "facepalm",
+      "originalId": "7230308007689790169",
+      "durationMs": 4000,
+      "width": 320,
+      "height": 227
+    },
+    {
+      "id": "gif-top-21",
+      "file": "gifs/gif-top-21.gif",
+      "description": "a man in a suit and tie is smoking a cigarette .",
+      "tags": [
+        "Джона Хилл",
+        "jonah hill",
+        "facepalm",
+        "рука лицо",
+        "долоня обличчя",
+        "Джона Хилл фейспалм",
+        "фейспалм",
+        "устал от жизни"
+      ],
+      "sourceUrl": "https://tenor.com/view/%D0%B4%D0%B6%D0%BE%D0%BD%D0%B0-%D1%85%D0%B8%D0%BB%D0%BB-jonah-hill-facepalm-%D1%80%D1%83%D0%BA%D0%B0-%D0%BB%D0%B8%D1%86%D0%BE-%D0%B4%D0%BE%D0%BB%D0%BE%D0%BD%D1%8F-%D0%BE%D0%B1%D0%BB%D0%B8%D1%87%D1%87%D1%8F-gif-7167197686338732060",
+      "mediaUrl": "https://media1.tenor.com/m/Y3cAUoE4wBwAAAAC/%D0%B4%D0%B6%D0%BE%D0%BD%D0%B0-%D1%85%D0%B8%D0%BB%D0%BB-jonah-hill.gif",
+      "source": "Tenor",
+      "rank": 21,
+      "binding": "error_stress",
+      "query": "facepalm",
+      "originalId": "7167197686338732060",
+      "durationMs": 3330,
+      "width": 320,
+      "height": 181
+    },
+    {
+      "id": "gif-top-22",
+      "file": "gifs/gif-top-22.gif",
+      "description": "a man is sitting on a couch with his hand on his face",
+      "tags": [
+        "мда"
+      ],
+      "sourceUrl": "https://tenor.com/view/%D0%BC%D0%B4%D0%B0-gif-15258606377206180081",
+      "mediaUrl": "https://media1.tenor.com/m/08F1qBDiaPEAAAAC/%D0%BC%D0%B4%D0%B0.gif",
+      "source": "Tenor",
+      "rank": 22,
+      "binding": "error_stress",
+      "query": "facepalm",
+      "originalId": "15258606377206180081",
+      "durationMs": 1950,
+      "width": 320,
+      "height": 310
+    },
+    {
+      "id": "gif-top-23",
+      "file": "gifs/gif-top-23.gif",
+      "description": "a man in a suit and tie is sitting in the back seat of a plane",
+      "tags": [
+        "facepalm",
+        "hopeless",
+        "really",
+        "seriously",
+        "embarrassed",
+        "omg",
+        "unbelievable",
+        "Oh Come On"
+      ],
+      "sourceUrl": "https://tenor.com/view/facepalm-hopeless-really-seriously-embarrassed-gif-23205485",
+      "mediaUrl": "https://media1.tenor.com/m/2Io5s8jcmrUAAAAC/facepalm-hopeless.gif",
+      "source": "Tenor",
+      "rank": 23,
+      "binding": "error_stress",
+      "query": "facepalm",
+      "originalId": "15603347303310334645",
+      "durationMs": 3100,
+      "width": 320,
+      "height": 240
+    },
+    {
+      "id": "gif-top-24",
+      "file": "gifs/gif-top-24.gif",
+      "description": "a cartoon spongebob squarepants character with a green sponge on his head",
+      "tags": [
+        "spongebob",
+        "idea",
+        "light bulb",
+        "krabs vs plankton",
+        "season 4"
+      ],
+      "sourceUrl": "https://tenor.com/view/spongebob-idea-light-bulb-krabs-vs-plankton-season-4-gif-6202247203241590613",
+      "mediaUrl": "https://media1.tenor.com/m/VhLO-G5f_1UAAAAC/spongebob-idea.gif",
+      "source": "Tenor",
+      "rank": 24,
+      "binding": "idea",
+      "query": "idea",
+      "originalId": "6202247203241590613",
+      "durationMs": 1560,
+      "width": 320,
+      "height": 244
+    },
+    {
+      "id": "gif-top-25",
+      "file": "gifs/gif-top-25.gif",
+      "description": "a light bulb with the words \" i have an idea \" above it",
+      "tags": [
+        "I Have An Idea",
+        "I Have Got An Idea",
+        "Ive Got An Idea",
+        "concept",
+        "theory",
+        "thought",
+        "Bright Idea",
+        "opinion"
+      ],
+      "sourceUrl": "https://tenor.com/view/i-have-an-idea-i-have-got-an-idea-ive-got-an-idea-concept-theory-gif-27348549",
+      "mediaUrl": "https://media1.tenor.com/m/IUvtCPeKhC0AAAAC/i-have-an-idea-i-have-got-an-idea.gif",
+      "source": "Tenor",
+      "rank": 25,
+      "binding": "idea",
+      "query": "idea",
+      "originalId": "2399271849273492525",
+      "durationMs": 2000,
+      "width": 320,
+      "height": 320
+    },
+    {
+      "id": "gif-top-26",
+      "file": "gifs/gif-top-26.gif",
+      "description": "a man in a plaid shirt is making a funny face in front of a picture of a man .",
+      "tags": [
+        "That70s Show",
+        "Eric Foreman",
+        "light Bulb",
+        "idea"
+      ],
+      "sourceUrl": "https://tenor.com/view/that70s-show-eric-foreman-light-bulb-idea-gif-4680281",
+      "mediaUrl": "https://media1.tenor.com/m/gt9cqCf-LwgAAAAC/that70s-show-eric-foreman.gif",
+      "source": "Tenor",
+      "rank": 26,
+      "binding": "idea",
+      "query": "idea",
+      "originalId": "9430358022032338696",
+      "durationMs": 1000,
+      "width": 320,
+      "height": 255
+    },
+    {
+      "id": "gif-top-27",
+      "file": "gifs/gif-top-27.gif",
+      "description": "a man in a suit and tie is holding a cup of coffee and saying scuff .",
+      "tags": [
+        "Jim Halpert",
+        "face",
+        "yeah",
+        "Ok Then",
+        "sure",
+        "The Office"
+      ],
+      "sourceUrl": "https://tenor.com/view/jim-halpert-face-yeah-ok-then-sure-gif-14384097742363301745",
+      "mediaUrl": "https://media1.tenor.com/m/x56Ur7wQF3EAAAAC/jim-halpert-face.gif",
+      "source": "Tenor",
+      "rank": 27,
+      "binding": "sarcasm",
+      "query": "sarcastic",
+      "originalId": "14384097742363301745",
+      "durationMs": 1680,
+      "width": 200,
+      "height": 200
+    },
+    {
+      "id": "gif-top-28",
+      "file": "gifs/gif-top-28.gif",
+      "description": "a man in a suit and tie with a mustache is looking at something .",
+      "tags": [
+        "eye roll"
+      ],
+      "sourceUrl": "https://tenor.com/view/eye-roll-gif-10347395986980980853",
+      "mediaUrl": "https://media1.tenor.com/m/j5lV08pNyHUAAAAC/eye-roll.gif",
+      "source": "Tenor",
+      "rank": 28,
+      "binding": "sarcasm",
+      "query": "eye roll",
+      "originalId": "10347395986980980853",
+      "durationMs": 2900,
+      "width": 220,
+      "height": 203
+    },
+    {
+      "id": "gif-top-29",
+      "file": "gifs/gif-top-29.gif",
+      "description": "a close up of a woman 's face making a funny face while sitting on a bed .",
+      "tags": [
+        "side eye"
+      ],
+      "sourceUrl": "https://tenor.com/view/side-eye-gif-16169863134606812752",
+      "mediaUrl": "https://media1.tenor.com/m/4Gbk2WzsZlAAAAAC/side-eye.gif",
+      "source": "Tenor",
+      "rank": 29,
+      "binding": "sarcasm",
+      "query": "eye roll",
+      "originalId": "16169863134606812752",
+      "durationMs": 1550,
+      "width": 244,
+      "height": 244
+    },
+    {
+      "id": "gif-top-30",
+      "file": "gifs/gif-top-30.gif",
+      "description": "a man in a suit and tie is making a funny face while talking on a television show .",
+      "tags": [
+        "Clap",
+        "slowclap",
+        "notimpressed"
+      ],
+      "sourceUrl": "https://tenor.com/view/clap-slowclap-notimpressed-gif-12662612544000128560",
+      "mediaUrl": "https://media1.tenor.com/m/r7qjBPWIdjAAAAAC/clap-slowclap.gif",
+      "source": "Tenor",
+      "rank": 30,
+      "binding": "sarcasm",
+      "query": "sarcastic",
+      "originalId": "12662612544000128560",
+      "durationMs": 2200,
+      "width": 244,
+      "height": 240
+    },
+    {
+      "id": "gif-top-31",
+      "file": "gifs/gif-top-31.gif",
+      "description": "a cartoon character from the movie monsters inc is looking at the camera and saying `` me right now '' .",
+      "tags": [
+        "sleepy",
+        "Bed Time",
+        "boo",
+        "tired",
+        "exhausted"
+      ],
+      "sourceUrl": "https://tenor.com/view/sleepy-bed-time-boo-tired-exhausted-gif-12651704787164060274",
+      "mediaUrl": "https://media1.tenor.com/m/r5PieOoF2nIAAAAC/sleepy-bed-time.gif",
+      "source": "Tenor",
+      "rank": 31,
+      "binding": "rest",
+      "query": "tired",
+      "originalId": "12651704787164060274",
+      "durationMs": 1800,
+      "width": 320,
+      "height": 230
+    },
+    {
+      "id": "gif-top-32",
+      "file": "gifs/gif-top-32.gif",
+      "description": "a stuffed mario doll is sitting on a table with his eyes closed and waving .",
+      "tags": [
+        "mario",
+        "The Super Mario Galaxy Movie",
+        "Exhausted",
+        "tired",
+        "worn out",
+        "Fatigue",
+        "Drained",
+        "Weary"
+      ],
+      "sourceUrl": "https://tenor.com/view/mario-the-super-mario-galaxy-movie-exhausted-tired-worn-out-gif-10498847940711008123",
+      "mediaUrl": "https://media1.tenor.com/m/kbNmk6jrx3sAAAAC/mario-the-super-mario-galaxy-movie.gif",
+      "source": "Tenor",
+      "rank": 32,
+      "binding": "rest",
+      "query": "tired",
+      "originalId": "10498847940711008123",
+      "durationMs": 4000,
+      "width": 237,
+      "height": 320
+    },
+    {
+      "id": "gif-top-33",
+      "file": "gifs/gif-top-33.gif",
+      "description": "a monkey wearing a jacket and tie is sitting at a table with a cup of coffee .",
+      "tags": [
+        "sleepy monkey suit coffee",
+        "sleepy monkey",
+        "sleepy",
+        "monkey",
+        "monkey sleepy",
+        "monkey sleep",
+        "sleep",
+        "coffee monkey",
+        "monkey suit",
+        "suit monkey"
+      ],
+      "sourceUrl": "https://tenor.com/view/sleepy-monkey-suit-coffee-sleepy-monkey-sleepy-monkey-monkey-sleepy-gif-17394956400775770262",
+      "mediaUrl": "https://media1.tenor.com/m/8WdMrx-lsJYAAAAC/sleepy-monkey-suit-coffee-sleepy-monkey.gif",
+      "source": "Tenor",
+      "rank": 33,
+      "binding": "rest",
+      "query": "tired",
+      "originalId": "17394956400775770262",
+      "durationMs": 4000,
+      "width": 320,
+      "height": 240
+    },
+    {
+      "id": "gif-top-34",
+      "file": "gifs/gif-top-34.gif",
+      "description": "winnie the pooh sitting at a table with a bowl of food and a spoon",
+      "tags": [
+        "Winnie The Pooh",
+        "hungry",
+        "yummy",
+        "Nom Nom",
+        "hangry",
+        "Lets Eat",
+        "Bon Appetit",
+        "Wheres My Food"
+      ],
+      "sourceUrl": "https://tenor.com/view/winnie-the-pooh-hungry-yummy-nom-nom-hangry-gif-14955634131026949607",
+      "mediaUrl": "https://media1.tenor.com/m/z40WAPqRtecAAAAC/winnie-the-pooh-hungry.gif",
+      "source": "Tenor",
+      "rank": 34,
+      "binding": "food",
+      "query": "hungry",
+      "originalId": "14955634131026949607",
+      "durationMs": 560,
+      "width": 320,
+      "height": 320
+    },
+    {
+      "id": "gif-top-35",
+      "file": "gifs/gif-top-35.gif",
+      "description": "a cartoon cat is holding its hand to its mouth and says `` eat '' .",
+      "tags": [
+        "peach",
+        "goma",
+        "cute",
+        "hungry",
+        "eat",
+        "food",
+        "belly",
+        "open"
+      ],
+      "sourceUrl": "https://tenor.com/view/peach-goma-cute-hungry-eat-gif-3958249671736306590",
+      "mediaUrl": "https://media1.tenor.com/m/Nu6HGtAmK54AAAAC/peach-goma.gif",
+      "source": "Tenor",
+      "rank": 35,
+      "binding": "food",
+      "query": "hungry",
+      "originalId": "3958249671736306590",
+      "durationMs": 2000,
+      "width": 320,
+      "height": 320
+    },
+    {
+      "id": "gif-top-36",
+      "file": "gifs/gif-top-36.gif",
+      "description": "patrick star from spongebob squarepants is holding a fork and knife",
+      "tags": [
+        "hungry",
+        "Patrick Star",
+        "The Patrick Star Show",
+        "starving",
+        "famished",
+        "I Need Food",
+        "I Want To Eat",
+        "nickelodeon"
+      ],
+      "sourceUrl": "https://tenor.com/view/hungry-patrick-star-the-patrick-star-show-starving-famished-gif-2477803038344358019",
+      "mediaUrl": "https://media1.tenor.com/m/ImLsvEPmKIMAAAAC/hungry-patrick-star.gif",
+      "source": "Tenor",
+      "rank": 36,
+      "binding": "food",
+      "query": "hungry",
+      "originalId": "2477803038344358019",
+      "durationMs": 3500,
+      "width": 320,
+      "height": 320
+    },
+    {
+      "id": "gif-top-37",
+      "file": "gifs/gif-top-37.gif",
+      "description": "a cat wearing a blue shirt is sitting in front of an apple laptop",
+      "tags": [
+        "typing",
+        "cat typing",
+        "wfh",
+        "work",
+        "quick type",
+        "quick typing"
+      ],
+      "sourceUrl": "https://tenor.com/view/typing-cat-typing-wfh-work-quick-type-gif-6993997855374677613",
+      "mediaUrl": "https://media1.tenor.com/m/YQ-r_mFzlm0AAAAC/typing-cat-typing.gif",
+      "source": "Tenor",
+      "rank": 37,
+      "binding": "work",
+      "query": "working",
+      "originalId": "6993997855374677613",
+      "durationMs": 1470,
+      "width": 320,
+      "height": 320
+    },
+    {
+      "id": "gif-top-38",
+      "file": "gifs/gif-top-38.gif",
+      "description": "a small hamster wearing glasses is typing on a keyboard .",
+      "tags": [
+        "typewriter",
+        "type fast",
+        "typing fast",
+        "fast typing",
+        "slow typing",
+        "bro just typing",
+        "angry typing",
+        "computer"
+      ],
+      "sourceUrl": "https://tenor.com/view/typewriter-type-fast-typing-fast-fast-typing-slow-typing-gif-16464500695856715508",
+      "mediaUrl": "https://media1.tenor.com/m/5H2oJnS2FvQAAAAC/typewriter-type-fast.gif",
+      "source": "Tenor",
+      "rank": 38,
+      "binding": "work",
+      "query": "working",
+      "originalId": "16464500695856715508",
+      "durationMs": 1210,
+      "width": 318,
+      "height": 320
+    },
+    {
+      "id": "gif-top-39",
+      "file": "gifs/gif-top-39.gif",
+      "description": "a monkey wearing glasses is typing on a laptop next to a plate of bananas and vegetables .",
+      "tags": [
+        "monkey",
+        "keyboard",
+        "keyboard warrior"
+      ],
+      "sourceUrl": "https://tenor.com/view/monkey-keyboard-keyboard-warrior-gif-8560573792522856674",
+      "mediaUrl": "https://media1.tenor.com/m/ds1EgijX6OIAAAAC/monkey-keyboard.gif",
+      "source": "Tenor",
+      "rank": 39,
+      "binding": "work",
+      "query": "working",
+      "originalId": "8560573792522856674",
+      "durationMs": 4000,
+      "width": 280,
+      "height": 320
+    },
+    {
+      "id": "gif-top-40",
+      "file": "gifs/gif-top-40.gif",
+      "description": "a black cat is sitting in front of a laptop computer .",
+      "tags": [
+        "Cat",
+        "Work",
+        "Typing",
+        "Hardworking",
+        "Funny Animals"
+      ],
+      "sourceUrl": "https://tenor.com/view/cat-work-typing-hardworking-funny-animals-gif-1996153366183108152",
+      "mediaUrl": "https://media1.tenor.com/m/G7PC6RSLXjgAAAAC/cat-work.gif",
+      "source": "Tenor",
+      "rank": 40,
+      "binding": "work",
+      "query": "working",
+      "originalId": "1996153366183108152",
+      "durationMs": 1000,
+      "width": 250,
+      "height": 250
+    },
+    {
+      "id": "gif-top-41",
+      "file": "gifs/gif-top-41.gif",
+      "description": "a man wearing sunglasses is holding a bunch of money in his hand .",
+      "tags": [
+        "make it rain money",
+        "money make it rain",
+        "flick money"
+      ],
+      "sourceUrl": "https://tenor.com/view/make-it-rain-money-money-make-it-rain-flick-money-gif-8890135915732568830",
+      "mediaUrl": "https://media1.tenor.com/m/e2Abg24uiv4AAAAC/make-it-rain-money-money-make-it-rain.gif",
+      "source": "Tenor",
+      "rank": 41,
+      "binding": "money",
+      "query": "money",
+      "originalId": "8890135915732568830",
+      "durationMs": 950,
+      "width": 320,
+      "height": 180
+    },
+    {
+      "id": "gif-top-42",
+      "file": "gifs/gif-top-42.gif",
+      "description": "a cat is holding an empty wallet and a yellow hand with the words yt : otistik cocuk above it",
+      "tags": [
+        "no money",
+        "poor",
+        "money",
+        "wallet",
+        "empty wallet",
+        "boş cüzdan",
+        "cüzdan",
+        "boş"
+      ],
+      "sourceUrl": "https://tenor.com/view/no-money-poor-money-wallet-empty-wallet-gif-1883436625288079229",
+      "mediaUrl": "https://media1.tenor.com/m/GiNPob9Bp30AAAAC/no-money-poor.gif",
+      "source": "Tenor",
+      "rank": 42,
+      "binding": "money",
+      "query": "money",
+      "originalId": "1883436625288079229",
+      "durationMs": 2000,
+      "width": 256,
+      "height": 320
+    },
+    {
+      "id": "gif-top-43",
+      "file": "gifs/gif-top-43.gif",
+      "description": "a black and white dog holds a stack of money in its paws",
+      "tags": [
+        "ai dog",
+        "ai dog flexing",
+        "dog with money",
+        "dog money",
+        "rich dog",
+        "money",
+        "rich",
+        "flexing"
+      ],
+      "sourceUrl": "https://tenor.com/view/ai-dog-ai-dog-flexing-dog-with-money-dog-money-rich-dog-gif-7520712806898256102",
+      "mediaUrl": "https://media1.tenor.com/m/aF7wc5DmyOYAAAAC/ai-dog-ai-dog-flexing.gif",
+      "source": "Tenor",
+      "rank": 43,
+      "binding": "money",
+      "query": "money",
+      "originalId": "7520712806898256102",
+      "durationMs": 4000,
+      "width": 180,
+      "height": 320
+    },
+    {
+      "id": "gif-top-44",
+      "file": "gifs/gif-top-44.gif",
+      "description": "a man wearing a top gun hat salutes in a close up",
+      "tags": [
+        "salute",
+        "maverick",
+        "tom cruise",
+        "top gun maverick",
+        "respect",
+        "honor",
+        "well done",
+        "paramount pictures"
+      ],
+      "sourceUrl": "https://tenor.com/view/salute-maverick-tom-cruise-top-gun-maverick-respect-gif-4276121273344152826",
+      "mediaUrl": "https://media1.tenor.com/m/O1fVpGorVPoAAAAC/salute-maverick.gif",
+      "source": "Tenor",
+      "rank": 44,
+      "binding": "heroic",
+      "query": "salute",
+      "originalId": "4276121273344152826",
+      "durationMs": 1520,
+      "width": 320,
+      "height": 181
+    },
+    {
+      "id": "gif-top-45",
+      "file": "gifs/gif-top-45.gif",
+      "description": "a man in a red jacket is standing in the desert with the word victory written in white letters .",
+      "tags": [
+        "Reaction",
+        "Victory",
+        "Entourage",
+        "Winning",
+        "Success"
+      ],
+      "sourceUrl": "https://tenor.com/view/reaction-victory-entourage-winning-success-gif-5410487",
+      "mediaUrl": "https://media1.tenor.com/m/hul-Fidcn1MAAAAC/reaction-victory.gif",
+      "source": "Tenor",
+      "rank": 45,
+      "binding": "heroic",
+      "query": "victory",
+      "originalId": "9721439904270688083",
+      "durationMs": 1600,
+      "width": 314,
+      "height": 178
+    },
+    {
+      "id": "gif-top-46",
+      "file": "gifs/gif-top-46.gif",
+      "description": "a man in a suit and tie is holding his arms in the air and saying victory .",
+      "tags": [
+        "victory",
+        "winning",
+        "yes"
+      ],
+      "sourceUrl": "https://tenor.com/view/victory-winning-yes-gif-14139223485814601631",
+      "mediaUrl": "https://media1.tenor.com/m/xDic2PfW958AAAAC/victory-winning.gif",
+      "source": "Tenor",
+      "rank": 46,
+      "binding": "heroic",
+      "query": "victory",
+      "originalId": "14139223485814601631",
+      "durationMs": 1500,
+      "width": 320,
+      "height": 180
+    },
+    {
+      "id": "gif-top-47",
+      "file": "gifs/gif-top-47.gif",
+      "description": "a cartoon cat with two pink bows on its head says bye call ya tmrw .",
+      "tags": [
+        "Cat Sticker",
+        "Line Sticker",
+        "Bye Sticker",
+        "Goodbye Sticker",
+        "Hand Wave",
+        "Waving Hand",
+        "cat",
+        "Tabby Cat"
+      ],
+      "sourceUrl": "https://tenor.com/view/cat-sticker-line-sticker-bye-sticker-goodbye-sticker-hand-wave-gif-9658978495527550268",
+      "mediaUrl": "https://media1.tenor.com/m/hguVxCcOfTwAAAAC/cat-sticker-line-sticker.gif",
+      "source": "Tenor",
+      "rank": 47,
+      "binding": "farewell",
+      "query": "bye",
+      "originalId": "9658978495527550268",
+      "durationMs": 1000,
+      "width": 320,
+      "height": 265
+    },
+    {
+      "id": "gif-top-48",
+      "file": "gifs/gif-top-48.gif",
+      "description": "a penguin peeking out from behind a pink curtain with the word ok on it",
+      "tags": [
+        "ok bye",
+        "see ya",
+        "adios",
+        "bb",
+        "bye",
+        "byebye",
+        "bye bye",
+        "goodbye"
+      ],
+      "sourceUrl": "https://tenor.com/view/ok-bye-see-ya-adios-bb-bye-gif-8333214646320672713",
+      "mediaUrl": "https://media1.tenor.com/m/c6WGkc8Gr8kAAAAC/ok-bye-see-ya.gif",
+      "source": "Tenor",
+      "rank": 48,
+      "binding": "farewell",
+      "query": "bye",
+      "originalId": "8333214646320672713",
+      "durationMs": 1080,
+      "width": 320,
+      "height": 320
+    },
+    {
+      "id": "gif-top-49",
+      "file": "gifs/gif-top-49.gif",
+      "description": "elmo from sesame street standing in front of a wall",
+      "tags": [
+        "i don't know",
+        "idk",
+        "idk about that"
+      ],
+      "sourceUrl": "https://tenor.com/view/i-don%27t-know-idk-idk-about-that-gif-7336250873949261946",
+      "mediaUrl": "https://media1.tenor.com/m/Zc-ZTPzlEHoAAAAC/i-don%27t-know-idk.gif",
+      "source": "Tenor",
+      "rank": 49,
+      "binding": "neutral",
+      "query": "shrug",
+      "originalId": "7336250873949261946",
+      "durationMs": 1600,
+      "width": 220,
+      "height": 125
+    },
+    {
+      "id": "gif-top-50",
+      "file": "gifs/gif-top-50.gif",
+      "description": "a yellow smiley face is standing in front of a red curtain and a microphone",
+      "tags": [
+        "shrug",
+        "shrug emoji"
+      ],
+      "sourceUrl": "https://tenor.com/view/shrug-shrug-emoji-gif-9198856074703523053",
+      "mediaUrl": "https://media1.tenor.com/m/f6jm3MClzO0AAAAC/shrug-shrug-emoji.gif",
+      "source": "Tenor",
+      "rank": 50,
+      "binding": "neutral",
+      "query": "shrug",
+      "originalId": "9198856074703523053",
+      "durationMs": 3930,
+      "width": 320,
+      "height": 240
+    }
+  ],
+  "stickers": [
+    {
+      "id": "sticker-01",
+      "file": "stickers/sticker-01.gif",
+      "description": "Довольная ухмылка во весь рот",
+      "tags": [
+        "smile",
+        "content",
+        "smug",
+        "mischief"
+      ],
+      "durationMs": 3000,
+      "width": 320,
+      "height": 320,
+      "label": "Довольная ухмылка"
+    },
+    {
+      "id": "sticker-02",
+      "file": "stickers/sticker-01.gif",
+      "description": "Тот же кадр, что sticker-01 (в исходном Telegram-наборе два одинаковых стикера)",
+      "tags": [
+        "smile",
+        "content",
+        "smug",
+        "mischief"
+      ],
+      "durationMs": 3000,
+      "aliasOf": "sticker-01",
+      "width": 320,
+      "height": 320
+    },
+    {
+      "id": "sticker-03",
+      "file": "stickers/sticker-03.gif",
+      "description": "Тёплое сердце и нежность",
+      "tags": [
+        "love",
+        "thanks",
+        "affection",
+        "tender"
+      ],
+      "durationMs": 3000,
+      "width": 320,
+      "height": 320,
+      "label": "Тёплое сердце"
+    },
+    {
+      "id": "sticker-04",
+      "file": "stickers/sticker-04.gif",
+      "description": "Огонь и лёгкий поджог",
+      "tags": [
+        "fire",
+        "hot",
+        "roast",
+        "passion"
+      ],
+      "durationMs": 3000,
+      "width": 320,
+      "height": 320,
+      "label": "Огонь"
+    },
+    {
+      "id": "sticker-05",
+      "file": "stickers/sticker-05.gif",
+      "description": "Испуганный капибара с голубым носом",
+      "tags": [
+        "shock",
+        "fear",
+        "worry",
+        "anxious"
+      ],
+      "durationMs": 3000,
+      "width": 320,
+      "height": 320,
+      "label": "Испуг"
+    },
+    {
+      "id": "sticker-06",
+      "file": "stickers/sticker-06.gif",
+      "description": "Верхом на драконе, уверенный герой",
+      "tags": [
+        "hero",
+        "confident",
+        "adventure",
+        "fun"
+      ],
+      "durationMs": 2983,
+      "width": 320,
+      "height": 320,
+      "label": "На драконе"
+    },
+    {
+      "id": "sticker-07",
+      "file": "stickers/sticker-07.gif",
+      "description": "Жуёт бутерброд с серьёзным лицом",
+      "tags": [
+        "hungry",
+        "snack",
+        "eating",
+        "simple"
+      ],
+      "durationMs": 3000,
+      "width": 320,
+      "height": 320,
+      "label": "С бутербродом"
+    },
+    {
+      "id": "sticker-08",
+      "file": "stickers/sticker-08.gif",
+      "description": "RELAX: кот на спине, полное спокойствие",
+      "tags": [
+        "relax",
+        "calm",
+        "zen",
+        "rest"
+      ],
+      "durationMs": 3000,
+      "width": 320,
+      "height": 320,
+      "label": "На расслабоне"
+    },
+    {
+      "id": "sticker-09",
+      "file": "stickers/sticker-09.gif",
+      "description": "Вопросительные знаки, растерянность",
+      "tags": [
+        "confused",
+        "question",
+        "unsure",
+        "why"
+      ],
+      "durationMs": 3000,
+      "width": 320,
+      "height": 320,
+      "label": "Вопросы"
+    },
+    {
+      "id": "sticker-10",
+      "file": "stickers/sticker-10.gif",
+      "description": "Хитрая ухмылка на всё лицо",
+      "tags": [
+        "grin",
+        "naughty",
+        "sarcasm",
+        "trickster"
+      ],
+      "durationMs": 3000,
+      "width": 320,
+      "height": 320,
+      "label": "С хитринкой"
+    },
+    {
+      "id": "sticker-11",
+      "file": "stickers/sticker-11.gif",
+      "description": "WHY? Драматическое отчаяние",
+      "tags": [
+        "why",
+        "panic",
+        "despair",
+        "dramatic"
+      ],
+      "durationMs": 3000,
+      "width": 320,
+      "height": 320,
+      "label": "WHY?"
+    },
+    {
+      "id": "sticker-12",
+      "file": "stickers/sticker-12.gif",
+      "description": "Печальные глаза на грани слёз",
+      "tags": [
+        "sad",
+        "cry",
+        "touch",
+        "pleading"
+      ],
+      "durationMs": 3000,
+      "width": 320,
+      "height": 320,
+      "label": "Печаль"
+    },
+    {
+      "id": "sticker-13",
+      "file": "stickers/sticker-13.gif",
+      "description": "Крик-плач с брызгами слёз",
+      "tags": [
+        "scream",
+        "crying",
+        "exhausted",
+        "despair"
+      ],
+      "durationMs": 2500,
+      "width": 320,
+      "height": 320,
+      "label": "Плач"
+    },
+    {
+      "id": "sticker-14",
+      "file": "stickers/sticker-14.gif",
+      "description": "С попкорном в кино",
+      "tags": [
+        "movie",
+        "popcorn",
+        "watching",
+        "entertain"
+      ],
+      "durationMs": 3000,
+      "width": 320,
+      "height": 320,
+      "label": "С попкорном"
+    },
+    {
+      "id": "sticker-15",
+      "file": "stickers/sticker-15.gif",
+      "description": "Уставший циник за столом",
+      "tags": [
+        "tired",
+        "cynical",
+        "bored",
+        "evening"
+      ],
+      "durationMs": 2750,
+      "width": 320,
+      "height": 320,
+      "label": "Уставший циник"
+    },
+    {
+      "id": "sticker-16",
+      "file": "stickers/sticker-16.gif",
+      "description": "IMAGINE: мечта и идея",
+      "tags": [
+        "idea",
+        "dream",
+        "imagine",
+        "creative"
+      ],
+      "durationMs": 3000,
+      "width": 320,
+      "height": 320,
+      "label": "IMAGINE"
+    },
+    {
+      "id": "sticker-17",
+      "file": "stickers/sticker-17.gif",
+      "description": "Капибара в полицейской машине",
+      "tags": [
+        "order",
+        "control",
+        "officer",
+        "serious"
+      ],
+      "durationMs": 3000,
+      "width": 320,
+      "height": 320,
+      "label": "Инспектор"
+    },
+    {
+      "id": "sticker-18",
+      "file": "stickers/sticker-18.gif",
+      "description": "Скептический взгляд исподлобья",
+      "tags": [
+        "unimpressed",
+        "bored",
+        "skeptic",
+        "sarcasm"
+      ],
+      "durationMs": 3000,
+      "width": 320,
+      "height": 320,
+      "label": "Скептик"
+    },
+    {
+      "id": "sticker-19",
+      "file": "stickers/sticker-19.gif",
+      "description": "Восторг и одобрение",
+      "tags": [
+        "joy",
+        "approval",
+        "good",
+        "happy"
+      ],
+      "durationMs": 3000,
+      "width": 320,
+      "height": 320,
+      "label": "Восторг"
+    },
+    {
+      "id": "sticker-20",
+      "file": "stickers/sticker-20.gif",
+      "description": "Внимательно слушает",
+      "tags": [
+        "attentive",
+        "calm",
+        "listening",
+        "neutral"
+      ],
+      "durationMs": 3000,
+      "width": 320,
+      "height": 320,
+      "label": "Спокойный"
+    },
+    {
+      "id": "sticker-21",
+      "file": "stickers/sticker-21.gif",
+      "description": "Деньги летят, сорим купюрами",
+      "tags": [
+        "money",
+        "spend",
+        "rich",
+        "finance"
+      ],
+      "durationMs": 3000,
+      "width": 320,
+      "height": 320,
+      "label": "Деньги летят"
+    },
+    {
+      "id": "sticker-22",
+      "file": "stickers/sticker-22.gif",
+      "description": "Капибара-супергерой в плаще",
+      "tags": [
+        "power",
+        "confident",
+        "hero",
+        "defense"
+      ],
+      "durationMs": 2667,
+      "width": 320,
+      "height": 320,
+      "label": "Суперкапибара"
+    },
+    {
+      "id": "sticker-23",
+      "file": "stickers/sticker-23.gif",
+      "description": "NEED FOOD: очень нужна еда",
+      "tags": [
+        "hungry",
+        "food",
+        "need",
+        "ask"
+      ],
+      "durationMs": 3000,
+      "width": 320,
+      "height": 320,
+      "label": "Нужна еда"
+    },
+    {
+      "id": "sticker-24",
+      "file": "stickers/sticker-24.gif",
+      "description": "Довольный, облизывается от вкуса",
+      "tags": [
+        "tasty",
+        "dessert",
+        "pleasure",
+        "chill"
+      ],
+      "durationMs": 2500,
+      "width": 320,
+      "height": 320,
+      "label": "Вкусно"
+    },
+    {
+      "id": "sticker-25",
+      "file": "stickers/sticker-25.gif",
+      "description": "Самодовольный фиолетовый капибара",
+      "tags": [
+        "smug",
+        "pride",
+        "sarcastic",
+        "cool"
+      ],
+      "durationMs": 3000,
+      "width": 320,
+      "height": 320,
+      "label": "Довольный"
+    }
+  ],
+  "avatars": [
+    {
+      "id": "sticker-01",
+      "name": "Довольная ухмылка",
+      "file": "avatars/sticker-01.png",
+      "sticker": "sticker-01",
+      "idleGif": "stickers/sticker-01.gif",
+      "durationMs": 3000
+    },
+    {
+      "id": "sticker-03",
+      "name": "Тёплое сердце",
+      "file": "avatars/sticker-03.png",
+      "sticker": "sticker-03",
+      "idleGif": "stickers/sticker-03.gif",
+      "durationMs": 3000
+    },
+    {
+      "id": "sticker-04",
+      "name": "Огонь",
+      "file": "avatars/sticker-04.png",
+      "sticker": "sticker-04",
+      "idleGif": "stickers/sticker-04.gif",
+      "durationMs": 3000
+    },
+    {
+      "id": "sticker-05",
+      "name": "Испуг",
+      "file": "avatars/sticker-05.png",
+      "sticker": "sticker-05",
+      "idleGif": "stickers/sticker-05.gif",
+      "durationMs": 3000
+    },
+    {
+      "id": "sticker-06",
+      "name": "На драконе",
+      "file": "avatars/sticker-06.png",
+      "sticker": "sticker-06",
+      "idleGif": "stickers/sticker-06.gif",
+      "durationMs": 2983
+    },
+    {
+      "id": "sticker-07",
+      "name": "С бутербродом",
+      "file": "avatars/sticker-07.png",
+      "sticker": "sticker-07",
+      "idleGif": "stickers/sticker-07.gif",
+      "durationMs": 3000
+    },
+    {
+      "id": "sticker-08",
+      "name": "На расслабоне",
+      "file": "avatars/relax.png",
+      "sticker": "sticker-08",
+      "idleGif": "stickers/sticker-08.gif",
+      "durationMs": 3000
+    },
+    {
+      "id": "sticker-09",
+      "name": "Вопросы",
+      "file": "avatars/sticker-09.png",
+      "sticker": "sticker-09",
+      "idleGif": "stickers/sticker-09.gif",
+      "durationMs": 3000
+    },
+    {
+      "id": "sticker-10",
+      "name": "С хитринкой",
+      "file": "avatars/smirk.png",
+      "sticker": "sticker-10",
+      "idleGif": "stickers/sticker-10.gif",
+      "durationMs": 3000
+    },
+    {
+      "id": "sticker-11",
+      "name": "WHY?",
+      "file": "avatars/sticker-11.png",
+      "sticker": "sticker-11",
+      "idleGif": "stickers/sticker-11.gif",
+      "durationMs": 3000
+    },
+    {
+      "id": "sticker-12",
+      "name": "Печаль",
+      "file": "avatars/sticker-12.png",
+      "sticker": "sticker-12",
+      "idleGif": "stickers/sticker-12.gif",
+      "durationMs": 3000
+    },
+    {
+      "id": "sticker-13",
+      "name": "Плач",
+      "file": "avatars/sticker-13.png",
+      "sticker": "sticker-13",
+      "idleGif": "stickers/sticker-13.gif",
+      "durationMs": 2500
+    },
+    {
+      "id": "sticker-14",
+      "name": "С попкорном",
+      "file": "avatars/sticker-14.png",
+      "sticker": "sticker-14",
+      "idleGif": "stickers/sticker-14.gif",
+      "durationMs": 3000
+    },
+    {
+      "id": "sticker-15",
+      "name": "Уставший циник",
+      "file": "avatars/sticker-15.png",
+      "sticker": "sticker-15",
+      "idleGif": "stickers/sticker-15.gif",
+      "durationMs": 2750
+    },
+    {
+      "id": "sticker-16",
+      "name": "IMAGINE",
+      "file": "avatars/sticker-16.png",
+      "sticker": "sticker-16",
+      "idleGif": "stickers/sticker-16.gif",
+      "durationMs": 3000
+    },
+    {
+      "id": "sticker-17",
+      "name": "Инспектор",
+      "file": "avatars/officer.png",
+      "sticker": "sticker-17",
+      "idleGif": "stickers/sticker-17.gif",
+      "durationMs": 3000
+    },
+    {
+      "id": "sticker-18",
+      "name": "Скептик",
+      "file": "avatars/skeptic.png",
+      "sticker": "sticker-18",
+      "idleGif": "stickers/sticker-18.gif",
+      "durationMs": 3000
+    },
+    {
+      "id": "sticker-19",
+      "name": "Восторг",
+      "file": "avatars/sticker-19.png",
+      "sticker": "sticker-19",
+      "idleGif": "stickers/sticker-19.gif",
+      "durationMs": 3000
+    },
+    {
+      "id": "sticker-20",
+      "name": "Спокойный",
+      "file": "avatars/calm.png",
+      "sticker": "sticker-20",
+      "idleGif": "stickers/sticker-20.gif",
+      "durationMs": 3000
+    },
+    {
+      "id": "sticker-21",
+      "name": "Деньги летят",
+      "file": "avatars/sticker-21.png",
+      "sticker": "sticker-21",
+      "idleGif": "stickers/sticker-21.gif",
+      "durationMs": 3000
+    },
+    {
+      "id": "sticker-22",
+      "name": "Суперкапибара",
+      "file": "avatars/hero.png",
+      "sticker": "sticker-22",
+      "idleGif": "stickers/sticker-22.gif",
+      "durationMs": 2667
+    },
+    {
+      "id": "sticker-23",
+      "name": "Нужна еда",
+      "file": "avatars/sticker-23.png",
+      "sticker": "sticker-23",
+      "idleGif": "stickers/sticker-23.gif",
+      "durationMs": 3000
+    },
+    {
+      "id": "sticker-24",
+      "name": "Вкусно",
+      "file": "avatars/sticker-24.png",
+      "sticker": "sticker-24",
+      "idleGif": "stickers/sticker-24.gif",
+      "durationMs": 2500
+    },
+    {
+      "id": "sticker-25",
+      "name": "Довольный",
+      "file": "avatars/sticker-25.png",
+      "sticker": "sticker-25",
+      "idleGif": "stickers/sticker-25.gif",
+      "durationMs": 3000
+    }
+  ],
+  "bindings": [
+    {
+      "id": "greeting",
+      "mode": "alternate",
+      "keywords": [
+        "привет",
+        "здравствуй",
+        "доброе утро",
+        "добрый день",
+        "добрый вечер",
+        "хай",
+        "hello",
+        "hi ",
+        "приветствую"
+      ],
+      "sticker": "sticker-01",
+      "gifs": [
+        "gif-top-01",
+        "gif-top-02"
+      ],
+      "stickers": [
+        "sticker-01",
+        "sticker-03",
+        "sticker-06",
+        "sticker-19",
+        "sticker-25"
+      ]
+    },
+    {
+      "id": "thanks_love",
+      "mode": "alternate",
+      "keywords": [
+        "спасибо",
+        "благодар",
+        "люблю",
+        "обожаю",
+        "приятно",
+        "спасиб"
+      ],
+      "sticker": "sticker-03",
+      "gifs": [
+        "gif-top-03",
+        "gif-top-04"
+      ],
+      "stickers": [
+        "sticker-03",
+        "sticker-19",
+        "sticker-24",
+        "sticker-01"
+      ]
+    },
+    {
+      "id": "approval",
+      "mode": "alternate",
+      "keywords": [
+        "получилось",
+        "готово",
+        "отлично",
+        "супер",
+        "класс",
+        "здорово",
+        "молодец",
+        "верно",
+        "точно",
+        "согласен",
+        "да,",
+        "хорошо",
+        "успех",
+        "сделано",
+        "правильно"
+      ],
+      "sticker": "sticker-19",
+      "gifs": [
+        "gif-top-05",
+        "gif-top-06",
+        "gif-top-07",
+        "gif-top-08",
+        "gif-top-09"
+      ],
+      "stickers": [
+        "sticker-19",
+        "sticker-22",
+        "sticker-01",
+        "sticker-25",
+        "sticker-06",
+        "sticker-04",
+        "sticker-24"
+      ]
+    },
+    {
+      "id": "shock",
+      "mode": "alternate",
+      "keywords": [
+        "ничего себе",
+        "вот это",
+        "шок",
+        "невероят",
+        "ошеломи",
+        "вау",
+        "ого",
+        "о боже",
+        "поразит",
+        "неожидан",
+        "вдруг",
+        "удиви"
+      ],
+      "sticker": "sticker-05",
+      "gifs": [
+        "gif-top-10",
+        "gif-top-11",
+        "gif-top-12"
+      ],
+      "stickers": [
+        "sticker-05",
+        "sticker-10",
+        "sticker-14",
+        "sticker-16",
+        "sticker-04"
+      ]
+    },
+    {
+      "id": "confusion",
+      "mode": "alternate",
+      "keywords": [
+        "непонятно",
+        "не понял",
+        "почему",
+        "как так",
+        "что?",
+        "вопро",
+        "неизвестно",
+        "сомнева",
+        "странно",
+        "загадк",
+        "что случилось"
+      ],
+      "sticker": "sticker-09",
+      "gifs": [
+        "gif-top-13",
+        "gif-top-14",
+        "gif-top-15",
+        "gif-top-16"
+      ],
+      "stickers": [
+        "sticker-09",
+        "sticker-18",
+        "sticker-20",
+        "sticker-15",
+        "sticker-05"
+      ]
+    },
+    {
+      "id": "sadness",
+      "mode": "alternate",
+      "keywords": [
+        "грустно",
+        "жаль",
+        "печаль",
+        "обидно",
+        "плохо",
+        "сожал",
+        "тоска",
+        "плач",
+        "рыда",
+        "тяжело"
+      ],
+      "sticker": "sticker-12",
+      "gifs": [
+        "gif-top-17",
+        "gif-top-18",
+        "gif-top-19"
+      ],
+      "stickers": [
+        "sticker-12",
+        "sticker-13",
+        "sticker-11",
+        "sticker-15",
+        "sticker-05"
+      ]
+    },
+    {
+      "id": "error_stress",
+      "mode": "alternate",
+      "keywords": [
+        "ошибк",
+        "сломал",
+        "упал",
+        "провал",
+        "авар",
+        "проблем",
+        "не работает",
+        "сбой",
+        "тайм-аут",
+        "exception",
+        "fail",
+        "застрял",
+        "баг",
+        "рухнул",
+        "не запускается"
+      ],
+      "sticker": "sticker-11",
+      "gifs": [
+        "gif-top-20",
+        "gif-top-21",
+        "gif-top-22",
+        "gif-top-23"
+      ],
+      "stickers": [
+        "sticker-11",
+        "sticker-05",
+        "sticker-13",
+        "sticker-15",
+        "sticker-18",
+        "sticker-09"
+      ]
+    },
+    {
+      "id": "idea",
+      "mode": "alternate",
+      "keywords": [
+        "идея",
+        "придума",
+        "воображ",
+        "творч",
+        "задумк",
+        "представь",
+        "фантаз",
+        "мечта",
+        "план",
+        "замысел"
+      ],
+      "sticker": "sticker-16",
+      "gifs": [
+        "gif-top-24",
+        "gif-top-25",
+        "gif-top-26"
+      ],
+      "stickers": [
+        "sticker-16",
+        "sticker-10",
+        "sticker-06",
+        "sticker-14",
+        "sticker-25"
+      ]
+    },
+    {
+      "id": "sarcasm",
+      "mode": "alternate",
+      "keywords": [
+        "сарказм",
+        "ирони",
+        "шутк",
+        "ага,",
+        "конечно",
+        "ну да",
+        "цинич",
+        "скепсис",
+        "сомнительно",
+        "якобы",
+        "якобы"
+      ],
+      "sticker": "sticker-18",
+      "gifs": [
+        "gif-top-27",
+        "gif-top-28",
+        "gif-top-29",
+        "gif-top-30"
+      ],
+      "stickers": [
+        "sticker-18",
+        "sticker-10",
+        "sticker-25",
+        "sticker-15",
+        "sticker-01",
+        "sticker-14"
+      ]
+    },
+    {
+      "id": "rest",
+      "mode": "alternate",
+      "keywords": [
+        "отдых",
+        "спать",
+        "сон",
+        "перерыв",
+        "тишин",
+        "спокой",
+        "медитац",
+        "расслаб",
+        "лениво",
+        "паузу",
+        "отдохн"
+      ],
+      "sticker": "sticker-08",
+      "gifs": [
+        "gif-top-31",
+        "gif-top-32",
+        "gif-top-33"
+      ],
+      "stickers": [
+        "sticker-08",
+        "sticker-15",
+        "sticker-14",
+        "sticker-20",
+        "sticker-24"
+      ]
+    },
+    {
+      "id": "food",
+      "mode": "alternate",
+      "keywords": [
+        "еда",
+        "поесть",
+        "есть хочу",
+        "голод",
+        "кофе",
+        "чай",
+        "вода",
+        "перекус",
+        "пицц",
+        "суп",
+        "обед",
+        "ужин",
+        "завтрак",
+        "арбуз",
+        "вкусно",
+        "съел"
+      ],
+      "sticker": "sticker-07",
+      "gifs": [
+        "gif-top-34",
+        "gif-top-35",
+        "gif-top-36"
+      ],
+      "stickers": [
+        "sticker-07",
+        "sticker-23",
+        "sticker-24",
+        "sticker-01",
+        "sticker-19"
+      ]
+    },
+    {
+      "id": "work",
+      "mode": "alternate",
+      "keywords": [
+        "работ",
+        "задач",
+        "проект",
+        "дедлайн",
+        "отчёт",
+        "сервер",
+        "код",
+        "собрани",
+        "совещан",
+        "клиент",
+        "релиз",
+        "фикс",
+        "правк",
+        "тест",
+        "провер"
+      ],
+      "sticker": "sticker-17",
+      "gifs": [
+        "gif-top-37",
+        "gif-top-38",
+        "gif-top-39",
+        "gif-top-40"
+      ],
+      "stickers": [
+        "sticker-17",
+        "sticker-15",
+        "sticker-07",
+        "sticker-20",
+        "sticker-18",
+        "sticker-06"
+      ]
+    },
+    {
+      "id": "money",
+      "mode": "alternate",
+      "keywords": [
+        "деньг",
+        "рубл",
+        "доллар",
+        "бюджет",
+        "цен",
+        "купи",
+        "расход",
+        "зарплат",
+        "финанс",
+        "дорого",
+        "дешево"
+      ],
+      "sticker": "sticker-21",
+      "gifs": [
+        "gif-top-41",
+        "gif-top-42",
+        "gif-top-43"
+      ],
+      "stickers": [
+        "sticker-21",
+        "sticker-25",
+        "sticker-01",
+        "sticker-19"
+      ]
+    },
+    {
+      "id": "heroic",
+      "mode": "alternate",
+      "keywords": [
+        "справ",
+        "получ",
+        "побед",
+        "сил",
+        "уверен",
+        "герой",
+        "защит",
+        "спас",
+        "выдерж",
+        "решил"
+      ],
+      "sticker": "sticker-22",
+      "gifs": [
+        "gif-top-44",
+        "gif-top-45",
+        "gif-top-46"
+      ],
+      "stickers": [
+        "sticker-22",
+        "sticker-06",
+        "sticker-04",
+        "sticker-19",
+        "sticker-25"
+      ]
+    },
+    {
+      "id": "farewell",
+      "mode": "alternate",
+      "keywords": [
+        "пока",
+        "до встречи",
+        "прощай",
+        "спокойной ночи",
+        "досвид",
+        "увидимся"
+      ],
+      "sticker": "sticker-01",
+      "gifs": [
+        "gif-top-47",
+        "gif-top-48"
+      ],
+      "stickers": [
+        "sticker-01",
+        "sticker-03",
+        "sticker-25",
+        "sticker-08",
+        "sticker-19"
+      ]
+    },
+    {
+      "id": "neutral",
+      "mode": "alternate",
+      "keywords": [],
+      "sticker": "sticker-01",
+      "gifs": [
+        "gif-top-49",
+        "gif-top-50"
+      ],
+      "stickers": [
+        "sticker-01",
+        "sticker-03",
+        "sticker-04",
+        "sticker-05",
+        "sticker-06",
+        "sticker-07",
+        "sticker-08",
+        "sticker-09",
+        "sticker-10",
+        "sticker-11",
+        "sticker-12",
+        "sticker-13",
+        "sticker-14",
+        "sticker-15",
+        "sticker-16",
+        "sticker-17",
+        "sticker-18",
+        "sticker-19",
+        "sticker-20",
+        "sticker-21",
+        "sticker-22",
+        "sticker-23",
+        "sticker-24",
+        "sticker-25"
+      ]
+    }
+  ],
+  "avatarAliases": {
+    "calm": "sticker-20",
+    "skeptic": "sticker-18",
+    "smirk": "sticker-10",
+    "relax": "sticker-08",
+    "hero": "sticker-22",
+    "officer": "sticker-17"
+  }
+}
