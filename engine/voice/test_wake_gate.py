@@ -148,7 +148,7 @@ class WakeSessionTest(unittest.TestCase):
         s, state = self.make()
         s.on_utterance('Валера', 100.0)
         s.on_bot_started(101.0)
-    state['text'] = 'Здравствуйте, Иван. Чем могу помочь.'
+        state['text'] = 'Здравствуйте, Иван. Чем могу помочь.'
         self.assertEqual(s.on_utterance('Чем могу помочь', 102.0), 'ignore')
         self.assertEqual(s.mode, 'speaking')
 
@@ -572,6 +572,21 @@ class WakeGateStagingTest(unittest.TestCase):
         now = time.monotonic()
         session.on_utterance('Валера, скажи привет', now)
         session.on_bot_started(now)
+
+    def test_wake_toggle_pauses_and_resumes_listening(self):
+        async def scenario():
+            gate, session, pushed, target, activities = self._make_gate(['Валера, привет'])
+            gate.set_wake_enabled(False)
+            self.assertFalse(gate.wake_enabled)
+            await self._feed(gate, [VADState.STARTING, VADState.SPEAKING, VADState.QUIET])
+            self.assertEqual(pushed, [], 'при выключенном голосовом имени аудио не уходит в STT')
+            self.assertEqual(session.mode, 'sleeping')
+            gate._recognizer.texts.append('Валера, привет')
+            gate.set_wake_enabled(True)
+            self.assertTrue(gate.wake_enabled)
+            await self._feed(gate, [VADState.STARTING, VADState.SPEAKING, VADState.QUIET])
+            self.assertGreater(len(pushed), 0, 'после включения голосовое имя снова слышно')
+        asyncio.run(scenario())
 
     def test_sleeping_hears_stop_and_forwards_nothing(self):
         async def scenario():

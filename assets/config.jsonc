@@ -82,6 +82,8 @@
   "confineToScreen": true,
   "trayEnabled": true,
   "environmentCity": "",
+  "environmentPeriodMinutes": 10,
+  "environmentDurationSeconds": 10,
   "revealScheme": "dsh",
   "workStatusTexts": [
     [

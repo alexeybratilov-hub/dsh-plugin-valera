@@ -2,6 +2,7 @@
 const { BrowserWindow, desktopCapturer, screen } = require('electron');
 const { activateLinuxBrowser } = require('../linux-activate.js');
 const { decideWindowIgnore } = require('../pointer-target.js');
+const { showWeatherWindow, registerWeatherIpc } = require('./weather-window.js');
 /**
  * Завершение рендеринга основного процесса Следующее окно ipc: Валера 133, Статус рейса, Переадресация при коллизиях, Переворот проникновения, Договор аренды, и недесктопная форма«Открыть сайт 2». 
  *
@@ -19,6 +20,7 @@ const { decideWindowIgnore } = require('../pointer-target.js');
  * @param deps.petRoute - Префикс маршрутизации домашних животных. 
  */
 function registerIpc({ ipcMain, petWindows, shell, openTarget, petRoute }) {
+  registerWeatherIpc(ipcMain);
   // Следовать за окном домашних животных: renderer Сообщать положение области содержимого окна кадр за кадром/Размер 2
   ipcMain.on('pet:set-bounds', (event, bounds) => {
     const win = BrowserWindow.fromWebContents(event.sender);
@@ -131,6 +133,17 @@ function registerIpc({ ipcMain, petWindows, shell, openTarget, petRoute }) {
   // Получить поле ввода текста DOM Фокус не означает, что окно получает фокус клавиатуры.: Окно 2 showInactive отображается, Никогда не запрашивать фокус активно., 
   // Значит курсор мигает, Но кнопка падает на предыдущее окно (Linux/X11 появится на). Отправьте запрос на активацию здесь; 
   // Пропускать при фокусировке или уничтожении, Не отвлекайтесь от других приложений.. 
+  // Погода: компактное окно у Валеры; клик раскрывает неделю, крестик закрывает окно.
+  ipcMain.on('pet:show-weather', (event, payload) => {
+    const win = BrowserWindow.fromWebContents(event.sender);
+    if (!win || win.isDestroyed()) return;
+    try {
+      showWeatherWindow({ BrowserWindow, screen, parentWin: win, payload });
+    } catch (error) {
+      console.error('[dsh-pet-desktop-helper] weather window failed:', error && error.message);
+    }
+  });
+
   ipcMain.on('pet:request-keyboard-focus', (event) => {
     const win = BrowserWindow.fromWebContents(event.sender);
     if (!win || win.isDestroyed() || win.isFocused()) return;

@@ -38,12 +38,12 @@ test('компактные кнопки 88×60 и радиус не даёт и�
   assert.ok(api.RADIAL_ITEM_W < 96 && api.RADIAL_ITEM_H < 78, 'кнопки компактнее прежних 96×78');
   const halfWFigure = 70;
   const halfHFigure = 70;
-  const radius = api.radialRequiredRadius(halfWFigure, halfHFigure, 7);
-  const worst = api.valeraRadialGuard(SIZE, 7);
+  const radius = api.radialRequiredRadius(halfWFigure, halfHFigure, 8);
+  const worst = api.valeraRadialGuard(SIZE, 8);
   assert.ok(radius > halfWFigure + api.RADIAL_ITEM_W / 2, `radius ${radius} too small`);
   assert.ok(radius < worst.radius, `actual radius ${radius} should be compact vs worst ${worst.radius}`);
-  for (let i = 0; i < 7; i++) {
-    const angle = api.radialAngle(i, 7);
+  for (let i = 0; i < 8; i++) {
+    const angle = api.radialAngle(i, 8);
     const x = Math.cos(angle) * radius;
     const y = Math.sin(angle) * radius;
     const box = { left: x - api.RADIAL_ITEM_W / 2, right: x + api.RADIAL_ITEM_W / 2, top: y - api.RADIAL_ITEM_H / 2, bottom: y + api.RADIAL_ITEM_H / 2 };
@@ -53,7 +53,7 @@ test('компактные кнопки 88×60 и радиус не даёт и�
 });
 
 test('запас у краёв вмещает худший случай и меню при квадратном аватаре', () => {
-  const guard = api.valeraRadialGuard(SIZE, 7);
+  const guard = api.valeraRadialGuard(SIZE, 8);
   const safe = api.valeraSafePlacementBox(SIZE, viewport);
   assert.ok(safe.minX > 0 && safe.minY > 0, 'Valera не должна прижиматься к верхнему/левому краю');
   assert.ok(safe.maxX < VW - SIZE && safe.maxY < VH - stageH, 'Valera не должна прижиматься к нижнему/правому краю');
@@ -65,8 +65,8 @@ test('запас у краёв вмещает худший случай и ме�
   assert.ok(VW - anchorXAtMax - guard.marginRight >= -1e-6);
   assert.ok(anchorYAtMin - guard.marginTop >= -1e-6);
   assert.ok(VH - anchorYAtMax - guard.marginBottom >= -1e-6);
-  const radius = api.radialRequiredRadius(70, 70, 7);
-  const ext = api.radialLayoutExtents(radius, 7);
+  const radius = api.radialRequiredRadius(70, 70, 8);
+  const ext = api.radialLayoutExtents(radius, 8);
   for (const anchorX of [anchorXAtMin, anchorXAtMax]) {
     assert.ok(anchorX - ext.left >= api.RADIAL_SAFE_PAD, 'меню слева не должно выходить за экран');
     assert.ok(anchorX + ext.right <= VW - api.RADIAL_SAFE_PAD, 'меню справа не должно выходить за экран');

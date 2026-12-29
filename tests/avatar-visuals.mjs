@@ -47,7 +47,7 @@ test('конфиг: дефолт skinPack и пакетная версия', () 
   assert.equal(cfg.skinPack, 'jonnycapybara');
   assert.equal(cfg.avatarPreset, 'sticker-20');
   const pkg = JSON.parse(src('package.json'));
-  assert.equal(pkg.version, '2.9.0');
+  assert.equal(pkg.version, '2.10.0');
 });
 
 test('хост: /logo и /character резолвят активный скин-пак, а /skin-image отдаёт визуал', () => {

@@ -283,7 +283,7 @@ check('guard: явная эвристическая беседа и task его 
   const sessionNumbers = { ready: async () => {}, ensureNumber: async () => 7 };
   const { manager, calls } = makeRig({ sessionNumbers, requestId: 'req-num' });
   const task = await manager.startTask({ text: 'Создай файл нумерованный' });
-  check('новая задача: заголовок с номером 07 · , ensureNumber вызван для sessionId', task.title === '07 · Создай файл нумерованный' && calls.rename[0]?.title === '07 · Создай файл нумерованный', JSON.stringify({ task: task.title, rename: calls.rename }));
+check('новая задача: заголовок с номером 07 - , ensureNumber вызван для sessionId', task.title === '07 - Создай файл нумерованный' && calls.rename[0]?.title === '07 - Создай файл нумерованный', JSON.stringify({ task: task.title, rename: calls.rename }));
 
   const { manager: m2, calls: c2 } = makeRig({ requestId: 'req-continue' });
   const first = await m2.continueTaskInSession({ sessionId: 'session-existing-77', text: 'Продолжи исправление', attachments: [{ type: 'image', mediaType: 'image/png', data: 'AAAA' }] });

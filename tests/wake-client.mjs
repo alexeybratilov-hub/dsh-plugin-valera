@@ -20,7 +20,7 @@ async function waitFor(predicate, ms = 1000, what = 'condition') {
 
 async function makeHarness(options = {}) {
   const clock = { now: 1700000000000 };
-  const h = { resets: 0, chunks: 0, chats: [], nextChunk: null, processor: null, audioContexts: 0, badge: null, audio: null, gesture: !options.startSuspended, windowListeners: {}, chatDelayMs: 0, getUserMediaError: options.getUserMediaError ?? null, failChunkOnce: false, hangChunks: false, getUserMediaCalls: 0, localVoice: options.localVoice === true, voiceStatus: options.voiceStatus ?? null, statusChecks: 0 };
+  const h = { resets: 0, chunks: 0, chats: [], nextChunk: null, processor: null, audioContexts: 0, badge: null, audio: null, gesture: !options.startSuspended, windowListeners: {}, chatDelayMs: 0, getUserMediaError: options.getUserMediaError ?? null, failChunkOnce: false, hangChunks: false, getUserMediaCalls: 0, localVoice: options.localVoice === true, voiceStatus: options.voiceStatus ?? null, statusChecks: 0, wakePosts: [] };
   const badge = { style: {}, dataset: {}, textContent: '', title: '', attrs: {}, listeners: {}, offsetWidth: 170, offsetHeight: 26, setAttribute(k, v) { this.attrs[k] = v; }, addEventListener(k, fn) { (this.listeners[k] ||= []).push(fn); }, removeEventListener() {}, remove() {} };
   h.badge = badge;
   h.avatarRect = options.noAvatar ? null : (options.avatarRect ?? { left: 500, top: 200, width: 200, height: 300 });
@@ -46,6 +46,7 @@ async function makeHarness(options = {}) {
   const responseOf = (obj) => ({ ok: true, status: 200, json: async () => obj });
   async function fetchStub(url, init = {}) {
     const u = String(url);
+    if (u.endsWith('/valera/voice/wake')) { let body = {}; try { body = JSON.parse(init.body || '{}'); } catch {} h.wakePosts.push(body); const enabled = body.enabled !== false; h.voiceStatus = h.voiceStatus ? { ...h.voiceStatus, wakeEnabled: enabled } : { phase: 'ready', activity: 'listening', wakeEnabled: enabled }; return responseOf({ ok: true, wakeEnabled: enabled, voice: h.voiceStatus }); }
     if (u.endsWith('/valera/voice/status')) { h.statusChecks += 1; return responseOf({ ok: true, local: h.localVoice, voice: h.voiceStatus }); }
     if (u.endsWith('/valera/wake/reset')) { h.resets += 1; return responseOf({ ok: true }); }
     if (u.endsWith('/valera/wake/chunk')) {
@@ -706,7 +707,13 @@ for (const hookMode of ['absent', 'false']) {
     check('local voice: ошибка процесса показывается как «Голос недоступен»', errorStatus.phase === 'error' && errorStatus.text === 'Голос недоступен' && errorStatus.detail.includes('Voice process exited'), JSON.stringify(errorStatus));
     const wakeBefore = h.client().state().wakeEnabled;
     for (const fn of (h.badge.listeners.click || [])) fn({ preventDefault() {}, stopPropagation() {} });
-    check('local voice: клик по плашке не переключает старый wake и не запускает микрофон', h.client().state().wakeEnabled === wakeBefore && h.getUserMediaCalls === 0 && h.audioContexts === 0, JSON.stringify({ wakeBefore, wakeAfter: h.client().state().wakeEnabled, calls: h.getUserMediaCalls, audioContexts: h.audioContexts }));
+    await waitFor(() => h.client().state().wakeEnabled === !wakeBefore && h.badge.dataset.phase === 'wake-off' && h.badge.textContent === 'Голосовое имя выключено', 700, 'local badge wake-off');
+    const offState = { wake: h.client().state().wakeEnabled, text: h.badge.textContent, phase: h.badge.dataset.phase, status: h.control().status() };
+    check('local voice: клик по плашке выключает голосовое имя, меняет текст и индикатор, не запускает микрофон', offState.wake === false && offState.text === 'Голосовое имя выключено' && offState.phase === 'wake-off' && offState.status.wakeEnabled === false && offState.status.phase === 'wake-off' && offState.status.hearing === false && h.wakePosts.some((p) => p.enabled === false) && h.getUserMediaCalls === 0 && h.audioContexts === 0, JSON.stringify({ wakeBefore, offState, posts: h.wakePosts, calls: h.getUserMediaCalls, audioContexts: h.audioContexts }));
+    for (const fn of (h.badge.listeners.click || [])) fn({ preventDefault() {}, stopPropagation() {} });
+    await waitFor(() => h.client().state().wakeEnabled === true && h.badge.dataset.phase !== 'wake-off', 700, 'local badge wake-on');
+    const onState = { wake: h.client().state().wakeEnabled, text: h.badge.textContent, phase: h.badge.dataset.phase, status: h.control().status() };
+    check('local voice: повторный клик включает голосовое имя обратно', onState.wake === true && onState.status.wakeEnabled === true && onState.phase === 'error' && onState.text === 'Голос недоступен' && h.wakePosts.at(-1)?.enabled === true && h.getUserMediaCalls === 0 && h.audioContexts === 0, JSON.stringify({ onState, posts: h.wakePosts }));
   } finally { h.client().dispose(); }
 }
 
@@ -714,10 +721,10 @@ for (const hookMode of ['absent', 'false']) {
 {
   const h = await makeHarness({ localVoice: true, expectDisabled: true, initialStorage: { 'valera.wake.enabled.v2': '0' }, voiceStatus: { phase: 'ready', activity: 'listening' } });
   try {
-    await waitFor(() => h.client() && h.badge.textContent === 'Слышу' && h.badge.style.display === 'inline-flex', 900, 'local badge with old wake off');
+    await waitFor(() => h.client() && h.badge.textContent === 'Голосовое имя выключено' && h.badge.style.display === 'inline-flex' && h.wakePosts.some((p) => p.enabled === false), 900, 'local badge wake off persisted');
     const st = h.client().state();
     const ctl = h.control().status();
-    check('local voice: старый тумблер wake не залипает ON; плашка «Слышу» от него не зависит', st.wakeEnabled === false && ctl.wakeEnabled === false && ctl.text === 'Слышу' && h.badge.textContent === 'Слышу', JSON.stringify({ wakeState: st.wakeEnabled, wakeStatus: ctl.wakeEnabled, text: ctl.text }));
+    check('local voice: сохранённое выключение голосового имени применяется к локальному голосу и показывает «выключено»', st.wakeEnabled === false && ctl.wakeEnabled === false && ctl.phase === 'wake-off' && ctl.hearing === false && ctl.text === 'Голосовое имя выключено' && h.badge.textContent === 'Голосовое имя выключено' && h.badge.dataset.phase === 'wake-off' && h.wakePosts.some((p) => p.enabled === false), JSON.stringify({ wakeState: st.wakeEnabled, wakeStatus: ctl.wakeEnabled, text: ctl.text, phase: h.badge.dataset.phase, posts: h.wakePosts }));
   } finally { h.client().dispose(); }
 }
 

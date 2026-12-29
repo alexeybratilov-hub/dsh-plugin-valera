@@ -182,6 +182,7 @@ def build_pipeline(*, stt_model, tts_model, bridge_url: str, bridge_token: str, 
 
     dialogue_mode_seconds = env_dialogue_mode_seconds()
     wake_session = WakeSession(tts_text_state=tts_text_state, followup_timeout=dialogue_mode_seconds)
+    wake_enabled = os.environ.get('VALERA_VOICE_WAKE_ENABLED', '1').strip().lower() not in ('0', 'false', 'off', 'no')
     wake_gate = ValeraWakeGate(
         vad=create_wake_vad(),
         recognizer=wake_recognizer,
@@ -193,6 +194,7 @@ def build_pipeline(*, stt_model, tts_model, bridge_url: str, bridge_token: str, 
         interruption_target=user_aggregator,
         on_activity=publish_activity,
         stop_verifier=verify_stop_audio,
+        wake_enabled=wake_enabled,
     )
     echo_tap = EchoTextTap(tts_text_state)
 
@@ -288,6 +290,11 @@ async def run() -> int:
             except Exception:
                 continue
             if not isinstance(message, dict):
+                continue
+            if message.get('type') == 'wake':
+                enabled = message.get('enabled')
+                if isinstance(enabled, bool):
+                    wake_gate.set_wake_enabled(enabled)
                 continue
             if message.get('type') == 'config':
                 raw_seconds = message.get('dialogueModeSeconds')

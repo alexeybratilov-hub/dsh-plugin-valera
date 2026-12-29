@@ -60,7 +60,12 @@ test('Валеры: переключатели в левой панели и к�
       document.getElementById('app').innerHTML = '<div style="width:340px;padding:18px 12px;background:#17191e;min-height:780px"><div class="panelEntry"><button class="panelRow" type="button" aria-label="Валера" style="display:flex;align-items:center;gap:10px;width:100%;height:32px;padding:0 10px;border:0;border-radius:8px;background:rgba(110,168,255,.08);color:#f1f3f5;font:inherit;font-size:14px"><span class="panelGlyph" style="display:inline-flex;width:16px;height:16px"><svg viewBox="0 0 16 16" width="16" height="16" data-dsh-panel-entry="valera"><path d="M2 3h12v9H4z"/></svg></span><span class="panelTitle" style="flex:1;text-align:left">Валера</span><span class="panelTrailing"></span></button></div></div><div id="pet-anchor" style="position:absolute;left:600px;top:260px;width:180px;height:150px"></div>';
       window.__auditor = { power: true, fullAccess: false };
       window.__master = true;
-      window.__valeraControl = { setEnabled(v) { window.__master = v; } };
+      window.__pinned = false;
+      window.__valeraControl = {
+        setEnabled(v) { window.__master = v; },
+        isPinned() { return window.__pinned === true; },
+        setPinned(v) { window.__pinned = v === true; }
+      };
       window.fetchValeraAuditor = async () => ({ auditor: { ...window.__auditor } });
       window.patchValeraAuditor = async (patch) => { Object.assign(window.__auditor, patch || {}); if (window.__auditor.power === false) window.__auditor.fullAccess = false; return { auditor: { ...window.__auditor } }; };
       window.fetch = async (url, opts) => {
@@ -105,6 +110,7 @@ test('Валеры: переключатели в левой панели и к�
       window.__menu = mountRadialMenu({ tree: [
         { action: 'valera-power', role: 'switch', icon: 'power', title: 'Валера', label: 'Валера' },
         { action: 'valera-admin', role: 'switch', icon: 'shield', title: 'Админ', label: 'Админ' },
+        { action: 'valera-pin', role: 'switch', icon: 'pin', title: 'Булавка', label: 'Булавка' },
         { label: 'Погода', title: 'Погода', action: 'show-environment', icon: 'weather' },
         { label: 'Дела', title: 'Дела', action: 'todo', icon: 'todo' },
         { label: 'Заметки', title: 'Заметки', action: 'note', icon: 'note' },
@@ -113,9 +119,9 @@ test('Валеры: переключатели в левой панели и к�
       ], x: window.__anchor.x, y: window.__anchor.y, onAction: (n) => window.__actions.push(n.action), onClose: () => { window.__menuClosed = true; } });
       return { count: document.querySelectorAll('.dsh-pet-radial__item').length, labels: [...document.querySelectorAll('.dsh-pet-radial__label')].map((e) => e.textContent), svgs: document.querySelectorAll('.dsh-pet-radial__item svg').length, states: [...document.querySelectorAll('.dsh-pet-radial__state')].map((e) => e.textContent) };
     });
-    assert.equal(radial.count, 7); assert.equal(radial.svgs, 7);
-    assert.deepEqual(radial.labels, ['Валера', 'Админ', 'Погода', 'Дела', 'Заметки', 'Мысли вслух', 'Диалог']);
-    assert.deepEqual(radial.states, ['включена', 'режим выключен']);
+    assert.equal(radial.count, 8); assert.equal(radial.svgs, 8);
+    assert.deepEqual(radial.labels, ['Валера', 'Админ', 'Булавка', 'Погода', 'Дела', 'Заметки', 'Мысли вслух', 'Диалог']);
+    assert.deepEqual(radial.states, ['включена', 'режим выключен', 'свободен']);
     await page.waitForTimeout(320); // анимация появления 160 мс + задержки
     const geometry = await page.evaluate(() => {
       const root = document.querySelector('.dsh-pet-radial');
@@ -157,6 +163,15 @@ test('Валеры: переключатели в левой панели и к�
     await page.click('[data-valera-radial-action=valera-admin]');
     await page.waitForFunction(() => document.querySelector('[data-valera-radial-action=valera-admin]').getAttribute('aria-checked') === 'true');
     assert.equal(await page.textContent('[data-valera-radial-action=valera-admin] .dsh-pet-radial__state'), 'режим включён');
+    // Булавка: кнопка-переключатель в круговом меню, фиксирует позицию и показывает состояние.
+    await page.click('[data-valera-radial-action=valera-pin]');
+    await page.waitForFunction(() => document.querySelector('[data-valera-radial-action=valera-pin]').getAttribute('aria-checked') === 'true');
+    assert.equal(await page.evaluate(() => window.__pinned), true);
+    assert.equal(await page.textContent('[data-valera-radial-action=valera-pin] .dsh-pet-radial__state'), 'закреплён');
+    await page.click('[data-valera-radial-action=valera-pin]');
+    await page.waitForFunction(() => document.querySelector('[data-valera-radial-action=valera-pin]').getAttribute('aria-checked') === 'false');
+    assert.equal(await page.evaluate(() => window.__pinned), false);
+    assert.equal(await page.textContent('[data-valera-radial-action=valera-pin] .dsh-pet-radial__state'), 'свободен');
     await page.click('[data-valera-radial-action=note]');
     await page.waitForFunction(() => !document.querySelector('.dsh-pet-radial'));
     assert.deepEqual(await page.evaluate(() => window.__actions), ['note']);

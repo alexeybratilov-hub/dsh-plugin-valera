@@ -56,13 +56,21 @@ test('активный плагин: Edge/DeepSeek TTS удалены, оста�
   assert.ok(idx.includes('valera-voice-host'), 'index.js подключает локальный голосовой хост');
   const pkg = JSON.parse(fs.readFileSync(path.join(repo, 'package.json'), 'utf8'));
   assert.equal(pkg.dependencies && pkg.dependencies['@andresaya/edge-tts'], undefined, 'edge-tts удалён из зависимостей');
-  assert.equal(pkg.version, '2.9.0');
+  assert.equal(pkg.version, '2.10.0');
 });
 
 test('локальный режим: клиент не запускает старый wake-захват, если сервер сообщил local', () => {
   const client = fs.readFileSync(path.join(repo, 'lib', 'client.js'), 'utf8');
+  const idx = fs.readFileSync(path.join(repo, 'lib', 'index.js'), 'utf8');
   assert.ok(client.includes('/valera/voice/status'), 'wake-клиент проверяет статус локального голоса');
+  assert.ok(client.includes('/valera/voice/wake'), 'wake-клиент переключает голосовое имя локального голоса');
   assert.ok(/localVoice|voiceLocal|local: true|localMode/.test(client), 'в wake-клиенте есть guard локального режима');
+  assert.ok(idx.includes('valera/voice/wake'), 'index.js регистрирует маршрут переключения голосового имени');
+  const hostSrc = fs.readFileSync(path.join(repo, 'lib', 'valera-voice-host.js'), 'utf8');
+  assert.ok(hostSrc.includes('setWakeEnabled') && hostSrc.includes('VALERA_VOICE_WAKE_ENABLED'), 'голосовой хост передаёт и переключает wakeEnabled');
+  const wakeGate = fs.readFileSync(path.join(repo, 'engine', 'voice', 'wake_gate.py'), 'utf8');
+  const voicePy = fs.readFileSync(path.join(repo, 'engine', 'voice', 'valera_voice.py'), 'utf8');
+  assert.ok(wakeGate.includes('set_wake_enabled') && voicePy.includes("'type') == 'wake'"), 'Python-пайплайн принимает команду wake');
 });
 
 test('окружение голоса: setup-скрипт, requirements и python-код лежат в engine/voice (без секретов)', () => {
@@ -152,6 +160,7 @@ test('менеджер голоса: spawn с Silero-пресетом, ready-м�
     assert.equal(children[0].opts.env.VALERA_VOICE_MODEL, 'v5_6_ru');
     assert.match(children[0].opts.env.VALERA_VOICE_BRIDGE_URL, /^http:\/\/127\.0\.0\.1:\d+\/v1$/);
     assert.ok(children[0].opts.env.VALERA_VOICE_BRIDGE_TOKEN.length >= 24);
+    assert.equal(children[0].opts.env.VALERA_VOICE_WAKE_ENABLED, '1');
     assert.equal(host.status().phase, 'starting');
     assert.equal(host.status().activity, 'starting');
     assert.equal(host.speak('рано'), false, 'до READY проактивная речь не отправляется');
@@ -169,6 +178,12 @@ test('менеджер голоса: spawn с Silero-пресетом, ready-м�
     assert.equal(host.speak('а'.repeat(3000)), true);
     const longLine = JSON.parse(written[written.length - 1]);
     assert.equal(longLine.text.length, 2000, 'текст объявления ограничен 2000 символов');
+    assert.equal(host.setWakeEnabled(false), true);
+    assert.deepEqual(JSON.parse(written.at(-1)), { type: 'wake', enabled: false });
+    assert.equal(host.status().wakeEnabled, false);
+    assert.equal(host.setWakeEnabled(true), true);
+    assert.deepEqual(JSON.parse(written.at(-1)), { type: 'wake', enabled: true });
+    assert.equal(host.status().wakeEnabled, true);
     children[0].stdout.emit('data', Buffer.from('VALERA_VOICE_STATE {"activity":"awake"}\n'));
     assert.equal(host.status().activity, 'awake');
     children[0].stdout.emit('data', Buffer.from('VALERA_VOICE_STATE {"activity":"bogus"}\n'));

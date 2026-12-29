@@ -63,6 +63,10 @@ contextBridge.exposeInMainWorld('petBridge', {
   captureScreen() {
     return ipcRenderer.invoke('pet:capture-screen');
   },
+  // Расширенное окно погоды (Open-Meteo): отдельное прозрачное окно; компактный показ 10 секунд.
+  showWeather(payload) {
+    ipcRenderer.send('pet:show-weather', payload);
+  },
   // Столкновение между домашними животными (Перекрестное окно broker): Положение и скорость меняются в зависимости от setBounds Кстати, Широковещательная рассылка после сходимости основного процесса; Тот, кого ударили, примет это. pet:hit Затем нажмите новую начальную скорость, чтобы бросить. 
   onFlightStates(cb) {
     ipcRenderer.on('pet:flight-states', (e, states) => cb(states));

@@ -3922,10 +3922,12 @@ function readEnv(leaf$1) {
 	if (typeof d.ts !== "number" || !Number.isFinite(d.ts)) return null;
 	const weather = d.weather === void 0 ? void 0 : envWeatherOf(d.weather);
 	if (d.weather !== void 0 && weather === void 0) return null;
+	const displaySeconds = typeof d.displaySeconds === "number" && Number.isFinite(d.displaySeconds) && d.displaySeconds >= 0 ? d.displaySeconds : void 0;
 	return {
 		...typeof d.region === "string" && d.region !== "" ? { region: d.region } : {},
 		...typeof d.city === "string" && d.city !== "" ? { city: d.city } : {},
 		...weather === void 0 ? {} : { weather },
+		...displaySeconds === void 0 ? {} : { displaySeconds },
 		petId: d.petId,
 		ts: d.ts
 	};

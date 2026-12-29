@@ -414,10 +414,38 @@ function applyBalanceLeaf(leaf) {
 
 /** Окружающая среда уходит → Соответствует домашним животным, взрывающим экологические пузыри.. `petId` написал Е Цзы«Кто играет», Это окно содержит только один, Нажмите id попадание. 
  *  Спать, не играя (Не прерывайте положение сна); Занятый замок не заблокирован——Это точка пользователя Одноразовый запрос, инициированный«Проверить погоду»Валера 115.  */
+function weatherAnchorOf(sprite) {
+  try {
+    const hit = sprite && (sprite.hit || (sprite.el && sprite.el.querySelector && sprite.el.querySelector('.pet-hit')));
+    if (!hit || typeof hit.getBoundingClientRect !== 'function') return undefined;
+    const r = hit.getBoundingClientRect();
+    const sx = window.innerWidth > 0 ? (window.outerWidth || window.innerWidth) / window.innerWidth : 1;
+    const sy = window.innerHeight > 0 ? (window.outerHeight || window.innerHeight) / window.innerHeight : 1;
+    return {
+      x: window.screenX + r.left * sx,
+      y: window.screenY + r.top * sy,
+      w: r.width * sx,
+      h: r.height * sy,
+    };
+  } catch {
+    return undefined;
+  }
+}
 function applyEnvLeaf(leaf) {
   const state = S.readEnv(leaf);
   if (!state) return;
-  for (const s of sprites) s.showEnvNow(state);
+  const raw = leaf && leaf.data && typeof leaf.data === 'object' ? leaf.data : null;
+  if (!raw || !window.petBridge || typeof window.petBridge.showWeather !== 'function') return;
+  const target = sprites.find((s) => s.pet && s.pet.id === raw.petId) || sprites[0];
+  const anchor = target ? weatherAnchorOf(target) : undefined;
+  window.petBridge.showWeather({
+    petId: raw.petId,
+    ...(typeof raw.region === 'string' ? { region: raw.region } : {}),
+    ...(typeof raw.city === 'string' ? { city: raw.city } : {}),
+    ...(raw.weather !== undefined ? { weather: raw.weather } : {}),
+    ...(typeof state.displaySeconds === 'number' ? { displaySeconds: state.displaySeconds } : {}),
+    ...(anchor ? { anchor } : {}),
+  });
 }
 
 /** Говорящие листья → Воспроизвести говорящую анимацию, соответствующую домашним животным. + Пузыри. `kind: 'clear'` = Свернуть пузырьки, Отдых = Лопните пузырь.  */

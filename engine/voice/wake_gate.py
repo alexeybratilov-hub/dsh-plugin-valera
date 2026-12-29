@@ -454,7 +454,7 @@ class ValeraWakeGate(FrameProcessor):
     def __init__(self, *, vad: Any, recognizer: Any, tts_text_state: dict[str, str] | None = None,
                  sample_rate: int = WAKE_SAMPLE_RATE, session: WakeSession | None = None,
                  interruption_target: Any | None = None, on_activity: Any | None = None,
-                 stop_verifier: Any | None = None):
+                 stop_verifier: Any | None = None, wake_enabled: bool = True):
         super().__init__()
         self._vad = vad
         self._recognizer = recognizer
@@ -486,6 +486,7 @@ class ValeraWakeGate(FrameProcessor):
         # a counter handles several queued announcements in a row.
         self._proactive_pending = 0
         self._proactive_speech = False
+        self._wake_enabled = bool(wake_enabled)
         self._idle_frames = deque()
         self._idle_bytes = 0
         self._utt_frames: list[InputAudioRawFrame] = []
@@ -501,6 +502,26 @@ class ValeraWakeGate(FrameProcessor):
     def expect_proactive_speech(self) -> None:
         """The next TTS start is a proactive announcement, not a reply to the user."""
         self._proactive_pending += 1
+
+    @property
+    def wake_enabled(self) -> bool:
+        return self._wake_enabled
+
+    def set_wake_enabled(self, enabled: bool) -> None:
+        """Pause or resume wake-word listening without stopping the voice process."""
+        enabled = bool(enabled)
+        if enabled == self._wake_enabled:
+            return
+        self._wake_enabled = enabled
+        now = time.monotonic()
+        self._reset_utterance()
+        self._session._sleep(now)
+        self._wait_for_bot_stop = False
+        self._resume_after = 0.0
+        self._stop_guard_until = 0.0
+        self._suppress_bot_started_until = 0.0
+        if enabled:
+            self._set_activity('listening')
 
     def _reset_vad(self) -> None:
         try:
@@ -671,6 +692,8 @@ class ValeraWakeGate(FrameProcessor):
             return ''
 
     async def _on_audio(self, frame: InputAudioRawFrame, direction: FrameDirection) -> None:
+        if not self._wake_enabled:
+            return
         now = time.monotonic()
         previous_mode = self._session.mode
         if self._session.tick(now):
